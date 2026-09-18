@@ -1,0 +1,247 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "eyebrow": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Independent since 1998</p>",
+            "alignment": "left"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Books worth the shelf space",
+            "size": "h0",
+            "alignment": "left"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Everything here is on a shelf somewhere in the building, and somebody here has read it.</p>",
+            "alignment": "left"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Browse the shop",
+            "style": "solid",
+            "alignment": "left"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "height": 88,
+        "overlay_opacity": 0,
+        "content_position": "left",
+        "boxed": true,
+        "color_scheme": "scheme_1"
+      }
+    },
+    "tabbed-collections": {
+      "type": "tabbed-collections",
+      "blocks": {
+        "tab-1": {
+          "type": "tab",
+          "settings": {
+            "label": "Fiction"
+          }
+        },
+        "tab-2": {
+          "type": "tab",
+          "settings": {
+            "label": "Sci-fi"
+          }
+        },
+        "tab-3": {
+          "type": "tab",
+          "settings": {
+            "label": "Mystery"
+          }
+        },
+        "tab-4": {
+          "type": "tab",
+          "settings": {
+            "label": "History"
+          }
+        }
+      },
+      "block_order": [
+        "tab-1",
+        "tab-2",
+        "tab-3",
+        "tab-4"
+      ],
+      "settings": {
+        "heading": "Browse by genre",
+        "heading_size": "h2",
+        "description": "<p>The pieces our customers come back for, across every room in the house.</p>",
+        "products_to_show": 4,
+        "columns": 4,
+        "columns_mobile": "2",
+        "show_view_all": true,
+        "view_all_label": "View all",
+        "color_scheme": "scheme_1"
+      }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "An independent since 1998"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We are a bookshop first and a website second. Everything listed here is on a shelf somewhere in the building, and somebody here has read it.</p><p>No algorithmic front table, no paid placement. If it is on our home page it is because a bookseller put it there.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Browse the shop",
+            "style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "image_ratio": "landscape",
+        "image_position": "left",
+        "vertical_alignment": "center",
+        "color_scheme": "scheme_2"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Highest rated this season",
+        "heading_size": "h2",
+        "description": "<p>Hand-picked pieces that sit well with what you have been looking at.</p>",
+        "layout": "grid",
+        "products_to_show": 8,
+        "columns": 4,
+        "columns_mobile": "2",
+        "show_view_all": true,
+        "color_scheme": "scheme_1"
+      }
+    },
+    "collection-list": {
+      "type": "collection-list",
+      "blocks": {
+        "collection-1": {
+          "type": "collection",
+          "settings": {}
+        },
+        "collection-2": {
+          "type": "collection",
+          "settings": {}
+        },
+        "collection-3": {
+          "type": "collection",
+          "settings": {}
+        },
+        "collection-4": {
+          "type": "collection",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "collection-1",
+        "collection-2",
+        "collection-3",
+        "collection-4"
+      ],
+      "settings": {
+        "heading": "Shop by category",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "title_position": "on",
+        "columns": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme_1"
+      }
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "blocks": {
+        "column-1": {
+          "type": "column",
+          "settings": {
+            "heading": "Free delivery over $35",
+            "text": "<p>Posted within a day, tracked to your door.</p>"
+          }
+        },
+        "column-2": {
+          "type": "column",
+          "settings": {
+            "heading": "Chosen by readers",
+            "text": "<p>Every title on this site was read by someone who works here.</p>"
+          }
+        },
+        "column-3": {
+          "type": "column",
+          "settings": {
+            "heading": "30 day returns",
+            "text": "<p>Changed your mind? Send it back, no questions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column-1",
+        "column-2",
+        "column-3"
+      ],
+      "settings": {
+        "heading": "Why buy from us",
+        "alignment": "center",
+        "color_scheme": "scheme_2"
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "heading": "From the workshop",
+        "blog": "news",
+        "posts_to_show": 3,
+        "show_excerpt": true,
+        "color_scheme": "scheme_1"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the list",
+        "text": "<p>New pieces, restocks and the occasional workshop story.</p>",
+        "color_scheme": "scheme_4"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "tabbed-collections",
+    "image-with-text",
+    "featured-collection",
+    "collection-list",
+    "multicolumn",
+    "blog-posts",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to the ABC Book Shopify theme.
+
+## [1.0.0] — 2026-09-18
+
+First release. ABC Book ported from the Colorlib HTML template onto Shopify's
+theme-blocks architecture, sharing its foundation with Furn and Fashe.
+
+### Added
+
+- 19 JSON templates, 40 sections, 14 blocks, 18 snippets.
+- `star_color` theme setting, emitted as `--color-star`, so a rating's filled
+  stars can differ from body text. Ratings carry weight when selling books in a
+  way they do not when selling a sofa.
+- Bookshop defaults: card image ratio `tall` (2:3), vendor shown as the author,
+  rating shown, colour swatches off. Furn shipped all of these the other way.
+
+### Changed from the shared foundation
+
+Three fixes made while building the HTML edition. Furn and Fashe carry all three
+and should take them:
+
+- `.rating__stars` reads `--color-star`, defaulting to `--color-text` so a theme
+  that never sets it renders exactly as before.
+- Headings and outline buttons inside an unboxed `.banner__content` now follow
+  `--color-banner-text` instead of `--color-heading` and
+  `--color-outline-button`. Those are chosen to sit on the scheme's background,
+  not on a photograph, so a navy heading on a dark hero was unreadable. Furn only
+  escaped it because its hero is boxed.
+
+### Notes
+
+- `shopify theme check`: 98 files, 0 offenses.
+- No framework, no jQuery, no CDN dependency, no build step.
+- `assets/base.css` is the canonical copy of the shared design system; the HTML
+  edition syncs from this file and verifies its tokens against
+  `config/settings_data.json`.
