@@ -5,73 +5,75 @@
         "settings": {
           "background": "#ffffff",
           "background_gradient": "",
-          "text": "#2a2a2a",
-          "heading": "#1f2b7b",
-          "button": "#ff1616",
+          "text": "#1b2342",
+          "heading": "#1b2342",
+          "button": "#c9151e",
           "button_label": "#ffffff",
-          "outline_button": "#1f2b7b",
-          "accent": "#ff1616",
-          "border": "#ebe8f0"
+          "outline_button": "#1b2342",
+          "accent": "#c9151e",
+          "border": "#d3dcec"
         }
       },
       "scheme_2": {
         "settings": {
-          "background": "#fdf5f3",
+          "background": "#e9eef6",
           "background_gradient": "",
-          "text": "#2a2a2a",
-          "heading": "#1f2b7b",
-          "button": "#ff1616",
+          "text": "#1b2342",
+          "heading": "#1b2342",
+          "button": "#c9151e",
           "button_label": "#ffffff",
-          "outline_button": "#1f2b7b",
-          "accent": "#ff1616",
-          "border": "#eee1e0"
+          "outline_button": "#1b2342",
+          "accent": "#bd121b",
+          "border": "#c3d0e5"
         }
       },
       "scheme_3": {
         "settings": {
-          "background": "#ff1616",
+          "background": "#1b2342",
           "background_gradient": "",
-          "text": "#ffffff",
+          "text": "#dfe5f2",
           "heading": "#ffffff",
           "button": "#ffffff",
-          "button_label": "#ff1616",
+          "button_label": "#1b2342",
           "outline_button": "#ffffff",
-          "accent": "#ffffff",
-          "border": "#ff5a5a"
+          "accent": "#ff9c96",
+          "border": "#3a456b"
         }
       },
       "scheme_4": {
         "settings": {
-          "background": "#232f55",
+          "background": "#c9151e",
           "background_gradient": "",
-          "text": "#e2e5f0",
+          "text": "#ffffff",
           "heading": "#ffffff",
-          "button": "#ff1616",
-          "button_label": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#a90f17",
           "outline_button": "#ffffff",
-          "accent": "#ff6b6b",
-          "border": "#3c4972"
+          "accent": "#ffffff",
+          "border": "#e2636a"
         }
       }
     },
-    "heading_font": "playfair_display_n7",
+    "heading_font": "newsreader_n5",
     "heading_case": "none",
-    "heading_tracking": -1,
+    "heading_tracking": -2,
     "heading_scale": 100,
-    "body_font": "roboto_n4",
+    "body_font": "karla_n4",
     "body_scale": 100,
-    "page_width": 1320,
+    "page_width": 1440,
     "spacing_sections": 0,
-    "radius_base": 6,
+    "radius_base": 4,
     "radius_media": 4,
-    "card_image_ratio": "tall",
+    "card_image_ratio": "book",
     "card_hover_image": true,
     "card_show_vendor": true,
+    "card_show_formats": true,
     "card_show_rating": true,
     "card_quick_add": true,
     "card_show_swatches": false,
     "cart_type": "drawer",
     "cart_notes": false,
+    "cart_show_installments": true,
     "cart_show_free_shipping_bar": false,
     "cart_free_shipping_threshold": "100",
     "predictive_search_enabled": true,
@@ -84,9 +86,7 @@
     "social_facebook_link": "",
     "social_pinterest_link": "",
     "social_youtube_link": "",
-    "social_x_link": "",
-    "cart_show_installments": true,
-    "card_layout": "spaced"
+    "social_x_link": ""
   },
   "presets": {
     "ABC Book": {
@@ -95,73 +95,75 @@
           "settings": {
             "background": "#ffffff",
             "background_gradient": "",
-            "text": "#2a2a2a",
-            "heading": "#1f2b7b",
-            "button": "#ff1616",
+            "text": "#1b2342",
+            "heading": "#1b2342",
+            "button": "#c9151e",
             "button_label": "#ffffff",
-            "outline_button": "#1f2b7b",
-            "accent": "#ff1616",
-            "border": "#ebe8f0"
+            "outline_button": "#1b2342",
+            "accent": "#c9151e",
+            "border": "#d3dcec"
           }
         },
         "scheme_2": {
           "settings": {
-            "background": "#fdf5f3",
+            "background": "#e9eef6",
             "background_gradient": "",
-            "text": "#2a2a2a",
-            "heading": "#1f2b7b",
-            "button": "#ff1616",
+            "text": "#1b2342",
+            "heading": "#1b2342",
+            "button": "#c9151e",
             "button_label": "#ffffff",
-            "outline_button": "#1f2b7b",
-            "accent": "#ff1616",
-            "border": "#eee1e0"
+            "outline_button": "#1b2342",
+            "accent": "#bd121b",
+            "border": "#c3d0e5"
           }
         },
         "scheme_3": {
           "settings": {
-            "background": "#ff1616",
+            "background": "#1b2342",
             "background_gradient": "",
-            "text": "#ffffff",
+            "text": "#dfe5f2",
             "heading": "#ffffff",
             "button": "#ffffff",
-            "button_label": "#ff1616",
+            "button_label": "#1b2342",
             "outline_button": "#ffffff",
-            "accent": "#ffffff",
-            "border": "#ff5a5a"
+            "accent": "#ff9c96",
+            "border": "#3a456b"
           }
         },
         "scheme_4": {
           "settings": {
-            "background": "#232f55",
+            "background": "#c9151e",
             "background_gradient": "",
-            "text": "#e2e5f0",
+            "text": "#ffffff",
             "heading": "#ffffff",
-            "button": "#ff1616",
-            "button_label": "#ffffff",
+            "button": "#ffffff",
+            "button_label": "#a90f17",
             "outline_button": "#ffffff",
-            "accent": "#ff6b6b",
-            "border": "#3c4972"
+            "accent": "#ffffff",
+            "border": "#e2636a"
           }
         }
       },
-      "heading_font": "playfair_display_n7",
+      "heading_font": "newsreader_n5",
       "heading_case": "none",
-      "heading_tracking": -1,
+      "heading_tracking": -2,
       "heading_scale": 100,
-      "body_font": "roboto_n4",
+      "body_font": "karla_n4",
       "body_scale": 100,
-      "page_width": 1320,
+      "page_width": 1440,
       "spacing_sections": 0,
-      "radius_base": 6,
+      "radius_base": 4,
       "radius_media": 4,
-      "card_image_ratio": "tall",
+      "card_image_ratio": "book",
       "card_hover_image": true,
       "card_show_vendor": true,
+      "card_show_formats": true,
       "card_show_rating": true,
       "card_quick_add": true,
       "card_show_swatches": false,
       "cart_type": "drawer",
       "cart_notes": false,
+      "cart_show_installments": true,
       "cart_show_free_shipping_bar": false,
       "cart_free_shipping_threshold": "100",
       "predictive_search_enabled": true,
@@ -174,9 +176,185 @@
       "social_facebook_link": "",
       "social_pinterest_link": "",
       "social_youtube_link": "",
-      "social_x_link": "",
+      "social_x_link": ""
+    },
+    "ABC Book Reading Room": {
+      "color_schemes": {
+        "scheme_1": {
+          "settings": {
+            "background": "#10211b",
+            "background_gradient": "",
+            "text": "#e6ebdf",
+            "heading": "#f6f3e4",
+            "button": "#e3b34f",
+            "button_label": "#10211b",
+            "outline_button": "#e6ebdf",
+            "accent": "#f0b35a",
+            "border": "#2f4c40"
+          }
+        },
+        "scheme_2": {
+          "settings": {
+            "background": "#193127",
+            "background_gradient": "",
+            "text": "#e6ebdf",
+            "heading": "#f6f3e4",
+            "button": "#e3b34f",
+            "button_label": "#10211b",
+            "outline_button": "#e6ebdf",
+            "accent": "#f0b35a",
+            "border": "#3a5a4c"
+          }
+        },
+        "scheme_3": {
+          "settings": {
+            "background": "#0a1712",
+            "background_gradient": "",
+            "text": "#dbe3d6",
+            "heading": "#f6f3e4",
+            "button": "#e3b34f",
+            "button_label": "#10211b",
+            "outline_button": "#e6ebdf",
+            "accent": "#f0b35a",
+            "border": "#2a4439"
+          }
+        },
+        "scheme_4": {
+          "settings": {
+            "background": "#e3b34f",
+            "background_gradient": "",
+            "text": "#10211b",
+            "heading": "#10211b",
+            "button": "#10211b",
+            "button_label": "#f6f3e4",
+            "outline_button": "#10211b",
+            "accent": "#10211b",
+            "border": "#b98b2c"
+          }
+        }
+      },
+      "heading_font": "libre_caslon_text_n4",
+      "heading_case": "none",
+      "heading_tracking": -3,
+      "heading_scale": 90,
+      "body_font": "karla_n4",
+      "body_scale": 100,
+      "page_width": 1440,
+      "spacing_sections": 0,
+      "radius_base": 0,
+      "radius_media": 0,
+      "card_image_ratio": "book",
+      "card_hover_image": true,
+      "card_show_vendor": true,
+      "card_show_formats": true,
+      "card_show_rating": true,
+      "card_quick_add": true,
+      "card_show_swatches": false,
+      "cart_type": "drawer",
+      "cart_notes": false,
       "cart_show_installments": true,
-      "card_layout": "spaced"
+      "cart_show_free_shipping_bar": false,
+      "cart_free_shipping_threshold": "100",
+      "predictive_search_enabled": true,
+      "predictive_search_show_price": true,
+      "animations_reveal": true,
+      "animations_hover_zoom": true,
+      "logo_width": 150,
+      "social_instagram_link": "",
+      "social_tiktok_link": "",
+      "social_facebook_link": "",
+      "social_pinterest_link": "",
+      "social_youtube_link": "",
+      "social_x_link": ""
+    },
+    "ABC Book Storytime": {
+      "color_schemes": {
+        "scheme_1": {
+          "settings": {
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text": "#1e2a5a",
+            "heading": "#1e2a5a",
+            "button": "#1e50d8",
+            "button_label": "#ffffff",
+            "outline_button": "#1e2a5a",
+            "accent": "#d42a50",
+            "border": "#c9e6f2"
+          }
+        },
+        "scheme_2": {
+          "settings": {
+            "background": "#dff3fb",
+            "background_gradient": "",
+            "text": "#1e2a5a",
+            "heading": "#1e2a5a",
+            "button": "#1e50d8",
+            "button_label": "#ffffff",
+            "outline_button": "#1e2a5a",
+            "accent": "#c22047",
+            "border": "#b3dcee"
+          }
+        },
+        "scheme_3": {
+          "settings": {
+            "background": "#1e2a5a",
+            "background_gradient": "",
+            "text": "#e4ecff",
+            "heading": "#ffffff",
+            "button": "#ffd23f",
+            "button_label": "#1e2a5a",
+            "outline_button": "#ffffff",
+            "accent": "#ffd23f",
+            "border": "#43508a"
+          }
+        },
+        "scheme_4": {
+          "settings": {
+            "background": "#ffd23f",
+            "background_gradient": "",
+            "text": "#1e2a5a",
+            "heading": "#1e2a5a",
+            "button": "#1e2a5a",
+            "button_label": "#ffffff",
+            "outline_button": "#1e2a5a",
+            "accent": "#b01a3d",
+            "border": "#e0b01c"
+          }
+        }
+      },
+      "heading_font": "fredoka_n6",
+      "heading_case": "none",
+      "heading_tracking": -1,
+      "heading_scale": 95,
+      "body_font": "nunito_n4",
+      "body_scale": 100,
+      "page_width": 1440,
+      "spacing_sections": 0,
+      "radius_base": 24,
+      "radius_media": 20,
+      "card_image_ratio": "book",
+      "card_hover_image": true,
+      "card_show_vendor": true,
+      "card_show_formats": true,
+      "card_show_rating": true,
+      "card_quick_add": true,
+      "card_show_swatches": false,
+      "cart_type": "drawer",
+      "cart_notes": false,
+      "cart_show_installments": true,
+      "cart_show_free_shipping_bar": false,
+      "cart_free_shipping_threshold": "100",
+      "predictive_search_enabled": true,
+      "predictive_search_show_price": true,
+      "animations_reveal": true,
+      "animations_hover_zoom": true,
+      "logo_width": 150,
+      "social_instagram_link": "",
+      "social_tiktok_link": "",
+      "social_facebook_link": "",
+      "social_pinterest_link": "",
+      "social_youtube_link": "",
+      "social_x_link": ""
     }
   }
 }

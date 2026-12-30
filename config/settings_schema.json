@@ -36,7 +36,6 @@
             "type": "color",
             "id": "heading",
             "label": "t:settings_schema.colors.settings.color_schemes.definition.heading.label",
-            "info": "t:settings_schema.colors.settings.color_schemes.definition.heading.info",
             "default": "#141414"
           },
           {
@@ -100,7 +99,7 @@
         "type": "font_picker",
         "id": "heading_font",
         "label": "t:settings_schema.typography.settings.heading_font.label",
-        "default": "instrument_sans_n5"
+        "default": "newsreader_n5"
       },
       {
         "type": "select",
@@ -126,7 +125,7 @@
         "step": 1,
         "unit": "%",
         "label": "t:settings_schema.typography.settings.heading_tracking.label",
-        "default": -3
+        "default": -2
       },
       {
         "type": "range",
@@ -146,7 +145,7 @@
         "type": "font_picker",
         "id": "body_font",
         "label": "t:settings_schema.typography.settings.body_font.label",
-        "default": "instrument_sans_n4"
+        "default": "karla_n4"
       },
       {
         "type": "range",
@@ -171,7 +170,7 @@
         "step": 40,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.page_width.label",
-        "default": 1600
+        "default": 1440
       },
       {
         "type": "range",
@@ -196,7 +195,7 @@
         "step": 2,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.radius_base.label",
-        "default": 0
+        "default": 4
       },
       {
         "type": "range",
@@ -206,7 +205,7 @@
         "step": 2,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.radius_media.label",
-        "default": 0
+        "default": 4
       }
     ]
   },
@@ -215,27 +214,11 @@
     "settings": [
       {
         "type": "select",
-        "id": "card_layout",
-        "label": "t:settings_schema.product_cards.settings.card_layout.label",
-        "options": [
-          {
-            "value": "flush",
-            "label": "t:settings_schema.product_cards.settings.card_layout.options__1.label"
-          },
-          {
-            "value": "spaced",
-            "label": "t:settings_schema.product_cards.settings.card_layout.options__2.label"
-          }
-        ],
-        "default": "flush"
-      },
-      {
-        "type": "select",
         "id": "card_image_ratio",
         "label": "t:settings_schema.product_cards.settings.card_image_ratio.label",
         "options": [
           {
-            "value": "adapt",
+            "value": "book",
             "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__1.label"
           },
           {
@@ -251,25 +234,35 @@
             "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__4.label"
           }
         ],
-        "default": "portrait"
+        "default": "book",
+        "info": "t:settings_schema.product_cards.settings.card_image_ratio.info"
       },
       {
         "type": "checkbox",
         "id": "card_hover_image",
         "label": "t:settings_schema.product_cards.settings.card_hover_image.label",
-        "default": true
+        "default": true,
+        "info": "t:settings_schema.product_cards.settings.card_hover_image.info"
       },
       {
         "type": "checkbox",
         "id": "card_show_vendor",
         "label": "t:settings_schema.product_cards.settings.card_show_vendor.label",
-        "default": false
+        "default": true,
+        "info": "t:settings_schema.product_cards.settings.card_show_vendor.info"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_formats",
+        "label": "t:settings_schema.product_cards.settings.card_show_formats.label",
+        "info": "t:settings_schema.product_cards.settings.card_show_formats.info",
+        "default": true
       },
       {
         "type": "checkbox",
         "id": "card_show_rating",
         "label": "t:settings_schema.product_cards.settings.card_show_rating.label",
-        "default": false,
+        "default": true,
         "info": "t:settings_schema.product_cards.settings.card_show_rating.info"
       },
       {

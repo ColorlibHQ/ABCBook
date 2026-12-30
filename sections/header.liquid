@@ -1,20 +1,31 @@
 {%- liquid
   assign menu = section.settings.menu
-  assign is_home = false
   assign logo_tag = 'div'
   if request.page_type == 'index'
-    assign is_home = true
     assign logo_tag = 'h1'
   endif
 -%}
 
 <div
-  class="header-wrapper color-{{ section.settings.color_scheme }} color-scheme{% if section.settings.sticky %} header-wrapper--sticky{% endif %}{% if section.settings.show_bottom_border %} header-wrapper--border{% endif %}{% if section.settings.transparent_home and is_home %} header-wrapper--overlay{% endif %}"
+  class="header-wrapper color-{{ section.settings.color_scheme }} color-scheme{% if section.settings.sticky %} header-wrapper--sticky{% endif %}{% if section.settings.show_bottom_border %} header-wrapper--border{% endif %}"
 >
-  <header class="header header--{{ section.settings.layout }} page-width">
-    <button type="button" class="icon-button header__menu-toggle" data-drawer-open="MenuDrawer" aria-label="{{ 'sections.header.open_menu' | t }}">
-      {% render 'icon', name: 'menu' %}
-    </button>
+  <header class="header page-width">
+    <div class="header__start">
+      <button type="button" class="icon-button header__menu-toggle" data-drawer-open="MenuDrawer" aria-label="{{ 'sections.header.open_menu' | t }}">
+        {% render 'icon', name: 'menu' %}
+      </button>
+      {%- if section.settings.show_search -%}
+        <div class="header__search">{% render 'search-form', id: 'HeaderSearch' %}</div>
+        <a
+          href="{{ routes.search_url }}"
+          class="icon-button header__search-toggle"
+          data-drawer-open="SearchDrawer"
+          aria-label="{{ 'general.search.search' | t }}"
+        >
+          {% render 'icon', name: 'search' %}
+        </a>
+      {%- endif -%}
+    </div>
 
     <{{ logo_tag }} class="header__logo">
       <a href="{{ routes.root_url }}">
@@ -34,90 +45,7 @@
       </a>
     </{{ logo_tag }}>
 
-    <nav class="nav" aria-label="{{ 'sections.header.menu' | t }}">
-      <ul class="nav__list" role="list">
-        {%- for link in menu.links -%}
-          <li class="nav__item">
-            <a href="{{ link.url }}" class="nav__link" {% if link.current %}aria-current="page"{% endif %}>
-              {{ link.title | escape }}
-            </a>
-
-            {%- if link.links.size > 0 -%}
-              {%- assign has_grandchildren = false -%}
-              {%- for child in link.links -%}
-                {%- if child.links.size > 0 -%}
-                  {%- assign has_grandchildren = true -%}
-                  {%- break -%}
-                {%- endif -%}
-              {%- endfor -%}
-
-              {%- if has_grandchildren -%}
-                <div class="mega-menu">
-                  <div class="mega-menu__inner page-width">
-                    <div class="mega-menu__grid">
-                      {%- for child in link.links -%}
-                        <div>
-                          <a href="{{ child.url }}" class="mega-menu__heading">{{ child.title | escape }}</a>
-                          {%- if child.links.size > 0 -%}
-                            <ul class="mega-menu__list" role="list">
-                              {%- for grandchild in child.links -%}
-                                <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
-                              {%- endfor -%}
-                            </ul>
-                          {%- endif -%}
-                        </div>
-                      {%- endfor -%}
-                    </div>
-
-                    {%- if section.settings.mega_menu_images -%}
-                      {%- assign shown = 0 -%}
-                      <div class="mega-menu__media">
-                        {%- for child in link.links -%}
-                          {%- if child.type == 'collection_link' and child.object.featured_image != blank and shown < 2 -%}
-                            {%- assign shown = shown | plus: 1 -%}
-                            <a href="{{ child.url }}" class="mega-menu__card" tabindex="-1" aria-hidden="true">
-                              <span class="media media--portrait">
-                                {{
-                                  child.object.featured_image
-                                  | image_url: width: 600
-                                  | image_tag: loading: 'lazy', widths: '200, 300, 400, 600', sizes: '14rem', alt: ''
-                                }}
-                              </span>
-                              <span>{{ child.title | escape }}</span>
-                            </a>
-                          {%- endif -%}
-                        {%- endfor -%}
-                      </div>
-                    {%- endif -%}
-                  </div>
-                </div>
-              {%- else -%}
-                <ul class="nav__dropdown" role="list">
-                  {%- for child in link.links -%}
-                    <li>
-                      <a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              {%- endif -%}
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-    </nav>
-
     <div class="header__actions">
-      {%- if section.settings.show_search -%}
-        <a
-          href="{{ routes.search_url }}"
-          class="icon-button"
-          data-drawer-open="SearchDrawer"
-          aria-label="{{ 'general.search.search' | t }}"
-        >
-          {% render 'icon', name: 'search' %}
-        </a>
-      {%- endif -%}
-
       {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
         <shopify-account class="header__account" menu="{{ section.settings.customer_account_menu.handle | default: 'customer-account-main-menu' }}">
           <span class="icon-button" slot="signed-out-avatar">{% render 'icon', name: 'account' %}</span>
@@ -134,6 +62,65 @@
       </a>
     </div>
   </header>
+
+  <nav class="nav page-width" aria-label="{{ 'sections.header.menu' | t }}">
+    <ul class="nav__list" role="list">
+      {%- for link in menu.links -%}
+        <li class="nav__item">
+          <a href="{{ link.url }}" class="nav__link" {% if link.current %}aria-current="page"{% endif %}>
+            {{ link.title | escape }}
+          </a>
+
+          {%- if link.links.size > 0 -%}
+            {%- assign has_grandchildren = false -%}
+            {%- for child in link.links -%}
+              {%- if child.links.size > 0 -%}
+                {%- assign has_grandchildren = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- if has_grandchildren -%}
+              <div class="mega-menu">
+                <div class="mega-menu__inner page-width">
+                  <div class="mega-menu__grid">
+                    {%- for child in link.links -%}
+                      <div>
+                        <a href="{{ child.url }}" class="mega-menu__heading">{{ child.title | escape }}</a>
+                        {%- if child.links.size > 0 -%}
+                          <ul class="mega-menu__list" role="list">
+                            {%- for grandchild in child.links -%}
+                              <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+
+                  {%- if section.settings.mega_menu_images and link.object.products.size > 0 -%}
+                    <div class="mega-menu__books" aria-hidden="true">
+                      {%- for product in link.object.products limit: 3 -%}
+                        <a href="{{ product.url }}" tabindex="-1">{% render 'book', image: product.featured_image, sizes: '10rem', alt: '' %}</a>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- else -%}
+              <ul class="nav__dropdown" role="list">
+                {%- for child in link.links -%}
+                  <li>
+                    <a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
 </div>
 
 <dialog class="drawer drawer--left color-{{ section.settings.color_scheme }} color-scheme" id="MenuDrawer" aria-label="{{ 'sections.header.menu' | t }}">
@@ -206,33 +193,10 @@
       "default": "main-menu"
     },
     {
-      "type": "select",
-      "id": "layout",
-      "label": "t:sections.header.settings.layout.label",
-      "options": [
-        {
-          "value": "left",
-          "label": "t:sections.header.settings.layout.options__1.label"
-        },
-        {
-          "value": "center",
-          "label": "t:sections.header.settings.layout.options__2.label"
-        }
-      ],
-      "default": "left"
-    },
-    {
       "type": "checkbox",
       "id": "sticky",
       "label": "t:sections.header.settings.sticky.label",
       "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "transparent_home",
-      "label": "t:sections.header.settings.transparent_home.label",
-      "info": "t:sections.header.settings.transparent_home.info",
-      "default": false
     },
     {
       "type": "checkbox",

@@ -8,7 +8,7 @@
         "announcement-1": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders over $100"
+            "text": "Free shipping on orders over $40"
           }
         }
       },
@@ -24,13 +24,11 @@
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "layout": "center",
         "sticky": true,
         "show_search": true,
         "show_account": true,
         "show_bottom_border": true,
         "color_scheme": "scheme_1",
-        "transparent_home": true,
         "mega_menu_images": true
       }
     }

@@ -1,194 +1,216 @@
 {
   "sections": {
-    "slideshow": {
-      "type": "slideshow",
+    "shelf": {
+      "type": "book-shelf",
+      "settings": {
+        "heading": "Books worth <em>staying up late</em> for",
+        "text": "<p>New arrivals, old favourites and a few you will not find anywhere else.</p>",
+        "button_label": "Shop new books",
+        "button_label_2": "All genres",
+        "books_to_show": 7,
+        "color_scheme": "scheme_2"
+      }
+    },
+    "staff-picks": {
+      "type": "staff-picks",
       "blocks": {
-        "slide-1": {
-          "type": "slide",
-          "settings": {
-            "heading": "New season,\nfewer pieces",
-            "text": "<p>Clothes to wear often and keep for years.</p>",
-            "button_label": "Shop new arrivals",
-            "button_label_2": "All categories",
-            "position": "bottom-left",
-            "text_color": "light",
-            "overlay": 35
-          }
+        "pick-1": {
+          "type": "pick",
+          "settings": {}
         },
-        "slide-2": {
-          "type": "slide",
-          "settings": {
-            "heading": "Built around\none good jacket",
-            "text": "<p>Tailoring that works on a Tuesday.</p>",
-            "button_label": "Shop tailoring",
-            "position": "bottom-left",
-            "text_color": "light",
-            "overlay": 35
-          }
+        "pick-2": {
+          "type": "pick",
+          "settings": {}
+        },
+        "pick-3": {
+          "type": "pick",
+          "settings": {}
         }
       },
       "block_order": [
-        "slide-1",
-        "slide-2"
+        "pick-1",
+        "pick-2",
+        "pick-3"
       ],
       "settings": {
-        "label": "Featured collections",
-        "height": "full",
-        "autoplay": false,
-        "interval": 6,
-        "color_scheme": "scheme_3"
-      }
-    },
-    "new-arrivals": {
-      "type": "featured-collection",
-      "settings": {
-        "heading": "New arrivals",
-        "heading_size": "h2",
-        "layout": "grid",
-        "products_to_show": 8,
-        "columns": 4,
-        "columns_mobile": "2",
-        "show_view_all": true,
-        "view_all_label": "View all",
+        "heading": "Pressed into your hands by our staff",
+        "heading_size": "h1",
         "color_scheme": "scheme_1"
       }
     },
-    "collection-index": {
-      "type": "collection-index",
+    "genres": {
+      "type": "genre-index",
       "blocks": {
-        "collection-1": {
-          "type": "collection",
+        "genre-1": {
+          "type": "genre",
           "settings": {}
         },
-        "collection-2": {
-          "type": "collection",
+        "genre-2": {
+          "type": "genre",
           "settings": {}
         },
-        "collection-3": {
-          "type": "collection",
+        "genre-3": {
+          "type": "genre",
           "settings": {}
         },
-        "collection-4": {
-          "type": "collection",
+        "genre-4": {
+          "type": "genre",
           "settings": {}
         },
-        "collection-5": {
-          "type": "collection",
+        "genre-5": {
+          "type": "genre",
+          "settings": {}
+        },
+        "genre-6": {
+          "type": "genre",
+          "settings": {}
+        },
+        "genre-7": {
+          "type": "genre",
           "settings": {}
         }
       },
       "block_order": [
-        "collection-1",
-        "collection-2",
-        "collection-3",
-        "collection-4",
-        "collection-5"
+        "genre-1",
+        "genre-2",
+        "genre-3",
+        "genre-4",
+        "genre-5",
+        "genre-6",
+        "genre-7"
       ],
       "settings": {
-        "heading": "Shop by category",
+        "heading": "Browse by genre",
         "show_count": true,
         "color_scheme": "scheme_2"
       }
     },
-    "story": {
-      "type": "image-with-text",
+    "popular": {
+      "type": "tabbed-collections",
       "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Made slowly, on purpose",
-            "size": "h1"
-          }
+        "tab-1": {
+          "type": "tab",
+          "settings": {}
         },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>We make small runs with family workshops, and we repair what we sell. If a seam gives way, send it back and we will fix it.</p>"
-          }
+        "tab-2": {
+          "type": "tab",
+          "settings": {}
         },
-        "button": {
-          "type": "button",
-          "settings": {
-            "label": "How we work",
-            "style": "outline"
-          }
+        "tab-3": {
+          "type": "tab",
+          "settings": {}
         }
       },
       "block_order": [
-        "heading",
-        "text",
-        "button"
+        "tab-1",
+        "tab-2",
+        "tab-3"
       ],
       "settings": {
-        "width": "full",
-        "image_ratio": "landscape",
-        "image_position": "right",
-        "vertical_alignment": "center",
-        "color_scheme": "scheme_1"
-      }
-    },
-    "best-sellers": {
-      "type": "featured-collection",
-      "settings": {
-        "heading": "Worn on repeat",
-        "heading_size": "h2",
-        "layout": "carousel",
-        "products_to_show": 8,
-        "columns": 4,
+        "heading": "What people are reading",
+        "heading_size": "h1",
+        "products_to_show": 5,
+        "columns": 5,
         "columns_mobile": "2",
         "show_view_all": true,
-        "view_all_label": "View all",
         "color_scheme": "scheme_1"
       }
     },
-    "testimonials": {
-      "type": "testimonials",
+    "first-lines": {
+      "type": "first-lines",
+      "settings": {
+        "heading": "First lines",
+        "button_label": "Read on",
+        "color_scheme": "scheme_4"
+      }
+    },
+    "events": {
+      "type": "events",
       "blocks": {
-        "testimonial-1": {
-          "type": "testimonial",
+        "event-1": {
+          "type": "event",
           "settings": {}
         },
-        "testimonial-2": {
-          "type": "testimonial",
+        "event-2": {
+          "type": "event",
           "settings": {}
         },
-        "testimonial-3": {
-          "type": "testimonial",
+        "event-3": {
+          "type": "event",
           "settings": {}
         }
       },
       "block_order": [
-        "testimonial-1",
-        "testimonial-2",
-        "testimonial-3"
+        "event-1",
+        "event-2",
+        "event-3"
       ],
       "settings": {
-        "heading": "What customers say",
-        "heading_size": "h2",
-        "per_row": 3,
+        "heading": "Evenings at the shop",
+        "heading_size": "h1",
+        "text": "<p>Readings, conversations and one very quiet book club. Doors open half an hour early.</p>",
+        "hide_past": true,
+        "color_scheme": "scheme_1"
+      }
+    },
+    "author": {
+      "type": "author-feature",
+      "settings": {
+        "label": "Author of the month",
+        "books_to_show": 3,
         "color_scheme": "scheme_2"
       }
     },
     "journal": {
       "type": "blog-posts",
       "settings": {
-        "heading": "Journal",
-        "heading_size": "h2",
+        "heading": "From the journal",
+        "heading_size": "h1",
         "blog": "news",
         "posts_to_show": 3,
         "show_excerpt": true,
         "show_view_all": true,
         "color_scheme": "scheme_1"
       }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "review-1": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "review-2": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "review-3": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3"
+      ],
+      "settings": {
+        "heading": "What readers say",
+        "heading_size": "h2",
+        "per_row": 3,
+        "color_scheme": "scheme_2"
+      }
     }
   },
   "order": [
-    "slideshow",
-    "new-arrivals",
-    "collection-index",
-    "story",
-    "best-sellers",
-    "testimonials",
-    "journal"
+    "shelf",
+    "staff-picks",
+    "genres",
+    "popular",
+    "first-lines",
+    "events",
+    "author",
+    "journal",
+    "reviews"
   ]
 }

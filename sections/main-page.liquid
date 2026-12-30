@@ -1,5 +1,6 @@
-<section class="section section--page color-{{ section.settings.color_scheme }} color-scheme">
+<section class="section section--page section--listing color-{{ section.settings.color_scheme }} color-scheme">
   <div class="page-width page-width--reading">
+    {% render 'breadcrumbs', title: page.title %}
     <h1 class="h1 page-header">{{ page.title | escape }}</h1>
     <div class="rte">{{ page.content }}</div>
   </div>

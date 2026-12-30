@@ -1,5 +1,6 @@
-<article class="section color-{{ section.settings.color_scheme }} color-scheme">
+<article class="section section--listing color-{{ section.settings.color_scheme }} color-scheme">
   <div class="page-width page-width--reading">
+    {% render 'breadcrumbs', parent_title: blog.title, parent_url: blog.url, title: article.title %}
     <header class="article__header">
       <p class="article-card__meta">
         {{ article.published_at | date: format: 'date' }}

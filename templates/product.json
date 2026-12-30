@@ -3,14 +3,17 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "vendor",
-          "settings": {}
-        },
         "title": {
           "type": "title",
           "settings": {
-            "size": "h2"
+            "size": "h1"
+          }
+        },
+        "byline": {
+          "type": "byline",
+          "settings": {
+            "link_to_author": false,
+            "show_rating": true
           }
         },
         "price": {
@@ -23,7 +26,7 @@
         "variant-picker": {
           "type": "variant-picker",
           "settings": {
-            "style": "swatch"
+            "style": "cards"
           }
         },
         "quantity": {
@@ -44,47 +47,55 @@
             "threshold": 10
           }
         },
+        "look-inside": {
+          "type": "look-inside",
+          "settings": {
+            "label": "Look inside",
+            "note": "The story goes on in the book."
+          }
+        },
         "description": {
           "type": "description",
           "settings": {}
+        },
+        "details": {
+          "type": "book-details",
+          "settings": {
+            "heading": "Details"
+          }
+        },
+        "about-author": {
+          "type": "about-author",
+          "settings": {
+            "heading": "About the author"
+          }
         },
         "shipping": {
           "type": "accordion",
           "settings": {
             "heading": "Shipping and returns",
-            "content": "<p>Free standard shipping on orders over $100. Returns accepted within 30 days.</p>"
-          }
-        },
-        "size-guide": {
-          "type": "size-guide",
-          "settings": {
-            "label": "Size guide"
-          }
-        },
-        "care": {
-          "type": "accordion",
-          "settings": {
-            "heading": "Fabric and care",
-            "content": "<p>Wash cool, inside out, and dry flat. Press on low through a cloth.</p>"
+            "content": "<p>Orders placed before 3 pm leave the same day. Send a book back within 30 days if it is unread and in the condition it arrived in.</p>"
           }
         }
       },
       "block_order": [
-        "vendor",
         "title",
+        "byline",
         "price",
-        "description",
         "variant-picker",
-        "size-guide",
         "quantity",
         "buy-buttons",
         "inventory",
-        "shipping",
-        "care"
+        "look-inside",
+        "description",
+        "details",
+        "about-author",
+        "shipping"
       ],
       "settings": {
         "media_layout": "grid",
-        "media_ratio": "portrait",
+        "media_ratio": "book",
+        "show_breadcrumbs": true,
         "sticky_info": true,
         "color_scheme": "scheme_1"
       }
@@ -92,11 +103,11 @@
     "related": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "Goes well with",
+        "heading": "Read next",
         "heading_size": "h2",
-        "products_to_show": 4,
-        "columns": 4,
-        "color_scheme": "scheme_1"
+        "products_to_show": 5,
+        "columns": 5,
+        "color_scheme": "scheme_2"
       }
     }
   },

@@ -1,0 +1,132 @@
+{%- comment -%}
+  Books the shop recommends, each with the card a bookseller would clip to the shelf.
+{%- endcomment -%}
+<section class="section color-{{ section.settings.color_scheme }} color-scheme">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header">
+        <div class="section-header__text">
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+          {{ section.settings.text }}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <ul class="picks" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        <li class="pick" data-animate {{ block.shopify_attributes }}>
+          <a class="pick__cover ground" href="{{ product.url | default: routes.all_products_collection_url }}" tabindex="-1" aria-hidden="true">
+            {%- render 'book', image: product.featured_image, sizes: '(min-width: 750px) 24vw, 60vw', alt: '' -%}
+          </a>
+          <figure class="pick__card">
+            <blockquote class="pick__note">{{ block.settings.note }}</blockquote>
+            <figcaption>
+              {%- if block.settings.name != blank -%}
+                <span class="pick__name">{{ block.settings.name | escape }}{% if block.settings.role != blank %}, {{ block.settings.role | escape }}{% endif %}</span>
+              {%- endif -%}
+              <a class="pick__book" href="{{ product.url | default: routes.all_products_collection_url }}">
+                {%- if product != blank -%}{{ product.title | escape }}{%- else -%}{{ 'onboarding.product_title' | t }}{%- endif -%}
+              </a>
+              {%- if product != blank -%}{% render 'price', product: product %}{%- endif -%}
+            </figcaption>
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.staff-picks.name",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.staff-picks.settings.heading.label",
+      "default": "Staff picks"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.staff-picks.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.staff-picks.settings.heading_size.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.staff-picks.settings.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.staff-picks.settings.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.staff-picks.settings.text.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.staff-picks.settings.color_scheme.label",
+      "default": "scheme_1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pick",
+      "name": "t:sections.staff-picks.blocks.pick.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.staff-picks.blocks.pick.settings.product.label"
+        },
+        {
+          "type": "richtext",
+          "id": "note",
+          "label": "t:sections.staff-picks.blocks.pick.settings.note.label",
+          "info": "t:sections.staff-picks.blocks.pick.settings.note.info",
+          "default": "<p>Say why you would hand this book to a friend.</p>"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:sections.staff-picks.blocks.pick.settings.name.label",
+          "default": "Your name"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "t:sections.staff-picks.blocks.pick.settings.role.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.staff-picks.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "pick"
+        },
+        {
+          "type": "pick"
+        },
+        {
+          "type": "pick"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -25,11 +25,7 @@
             </figcaption>
             {%- if product != blank -%}
               <a class="testimonial__product" href="{{ product.url }}">
-                {%- if product.featured_image -%}
-                  <span class="media media--portrait">
-                    {{ product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '80, 160, 200', sizes: '3.5rem', alt: '' }}
-                  </span>
-                {%- endif -%}
+                <span class="thumb">{% render 'book', image: product.featured_image, sizes: '4rem', alt: '' %}</span>
                 <span>{{ product.title | escape }}</span>
               </a>
             {%- endif -%}

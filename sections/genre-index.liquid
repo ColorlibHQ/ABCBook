@@ -1,0 +1,101 @@
+{%- comment -%}
+  Every genre in one running line, with the number of books next to each.
+{%- endcomment -%}
+<section class="section color-{{ section.settings.color_scheme }} color-scheme">
+  <nav class="genres page-width" {% if section.settings.heading != blank %}aria-labelledby="Genres-{{ section.id }}"{% else %}aria-label="{{ 'sections.list_collections.title' | t }}"{% endif %}>
+    {%- if section.settings.heading != blank -%}
+      <h2 class="genres__heading" id="Genres-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="genres__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign title = block.settings.title | default: collection.title
+          if title == blank
+            assign title = 'onboarding.collection_title' | t
+          endif
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <a href="{{ collection.url | default: routes.collections_url }}">
+            {{- title | escape -}}
+            {%- if section.settings.show_count and collection != blank -%}
+              <sup><span aria-hidden="true">{{ collection.products_count }}</span><span class="visually-hidden">{{ 'general.filters.product_count' | t: count: collection.products_count }}</span></sup>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.genre-index.name",
+  "tag": "section",
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.genre-index.settings.heading.label",
+      "default": "Browse by genre"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:sections.genre-index.settings.show_count.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.genre-index.settings.color_scheme.label",
+      "default": "scheme_2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "genre",
+      "name": "t:sections.genre-index.blocks.genre.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.genre-index.blocks.genre.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.genre-index.blocks.genre.settings.title.label",
+          "info": "t:sections.genre-index.blocks.genre.settings.title.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.genre-index.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "genre"
+        },
+        {
+          "type": "genre"
+        },
+        {
+          "type": "genre"
+        },
+        {
+          "type": "genre"
+        },
+        {
+          "type": "genre"
+        },
+        {
+          "type": "genre"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

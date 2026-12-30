@@ -1,0 +1,169 @@
+{%- comment -%}
+  Author evenings and other dates. Dates are typed as 2027-01-22; an event disappears by itself
+  the day after, if that is switched on.
+{%- endcomment -%}
+{%- assign today = 'now' | date: '%Y%m%d' | plus: 0 -%}
+{%- capture rows -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign day_number = block.settings.date | date: '%Y%m%d' | plus: 0
+      assign over = false
+      if section.settings.hide_past and day_number < today and day_number > 0
+        assign over = true
+      endif
+    -%}
+    {%- unless over -%}
+      <li class="event" data-animate {{ block.shopify_attributes }}>
+        {%- if day_number > 0 -%}
+          <time class="event__date" datetime="{{ block.settings.date | escape }}">
+            <span class="event__day">{{ block.settings.date | date: '%-d' }}</span>
+            <span class="event__month">{{ block.settings.date | date: '%B' }}</span>
+          </time>
+        {%- endif -%}
+        <div class="event__text">
+          <h3 class="event__title">{{ block.settings.title | escape }}</h3>
+          {{ block.settings.text }}
+        </div>
+        <p class="event__place">
+          {%- if block.settings.place != blank -%}<span>{{ block.settings.place | escape }}</span>{%- endif -%}
+          {%- if block.settings.time != blank -%}<span>{{ block.settings.time | escape }}</span>{%- endif -%}
+        </p>
+        {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+          <a class="button button--outline button--small event__link" href="{{ block.settings.link }}">
+            {{- block.settings.link_label | escape -}}
+            <span class="visually-hidden">: {{ block.settings.title | escape }}</span>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if rows != blank -%}
+  <section class="section color-{{ section.settings.color_scheme }} color-scheme">
+    <div class="events page-width">
+      <div class="events__intro">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {{ section.settings.text }}
+      </div>
+      <ul class="events__list" role="list">{{ rows }}</ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.events.name",
+  "tag": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.events.settings.heading.label",
+      "default": "Evenings at the shop"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.events.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.events.settings.heading_size.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.events.settings.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.events.settings.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.events.settings.text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_past",
+      "label": "t:sections.events.settings.hide_past.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.events.settings.color_scheme.label",
+      "default": "scheme_1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "event",
+      "name": "t:sections.events.blocks.event.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "date",
+          "label": "t:sections.events.blocks.event.settings.date.label",
+          "info": "t:sections.events.blocks.event.settings.date.info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.events.blocks.event.settings.title.label",
+          "default": "An evening with an author"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.events.blocks.event.settings.text.label",
+          "default": "<p>Say who is coming and what will happen.</p>"
+        },
+        {
+          "type": "text",
+          "id": "place",
+          "label": "t:sections.events.blocks.event.settings.place.label",
+          "default": "In the shop"
+        },
+        {
+          "type": "text",
+          "id": "time",
+          "label": "t:sections.events.blocks.event.settings.time.label",
+          "default": "19:00"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.events.blocks.event.settings.link.label"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.events.blocks.event.settings.link_label.label",
+          "default": "Book a seat"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.events.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "event"
+        },
+        {
+          "type": "event"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

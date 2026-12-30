@@ -1,0 +1,81 @@
+{%- comment -%}
+  The opening paragraph of one book, set large. It is taken from the book's extract
+  (custom.extract) unless a text is entered here.
+{%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product
+  assign opening = section.settings.text
+  if opening == blank and product.metafields.custom.extract.value != blank and product.metafields.custom.extract.type != 'rich_text_field'
+    assign breaks = product.metafields.custom.extract.value | escape | newline_to_br | split: '<br />'
+    assign opening = breaks.first | strip
+  endif
+  if opening == blank
+    assign opening = 'onboarding.first_lines' | t
+  endif
+-%}
+<section class="color-{{ section.settings.color_scheme }} color-scheme">
+  <div class="first-lines page-width">
+    <div class="first-lines__content">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="first-lines__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <blockquote class="first-lines__text">{{ opening }}</blockquote>
+      <div class="first-lines__source">
+        {%- if section.settings.button_label != blank -%}
+          <a class="button" href="{{ product.url | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label | escape -}}
+            {%- if product != blank -%}<span class="visually-hidden">: {{ product.title | escape }}</span>{%- endif -%}
+          </a>
+        {%- endif -%}
+        {%- if product != blank -%}
+          <p><strong>{{ product.title | escape }}</strong><br>{% render 'book-author', product: product %}</p>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="first-lines__cover">{%- render 'book', image: product.featured_image, sizes: '(min-width: 990px) 25vw, 60vw', alt: '' -%}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.first-lines.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.first-lines.settings.heading.label",
+      "default": "First lines"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.first-lines.settings.product.label",
+      "info": "t:sections.first-lines.settings.product.info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.first-lines.settings.text.label",
+      "info": "t:sections.first-lines.settings.text.info"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.first-lines.settings.button_label.label",
+      "default": "Read on"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.first-lines.settings.color_scheme.label",
+      "default": "scheme_4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.first-lines.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

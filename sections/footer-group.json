@@ -5,40 +5,40 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "newsletter-1": {
-          "type": "newsletter",
-          "settings": {
-            "heading": "Letters, not noise",
-            "text": "<p>One email when something new arrives. Nothing in between.</p>"
-          }
-        },
-        "menu-1": {
-          "type": "menu",
-          "settings": {
-            "heading": "Shop",
-            "menu": "footer"
-          }
-        },
-        "menu-2": {
-          "type": "menu",
-          "settings": {
-            "heading": "Explore",
-            "menu": "main-menu"
-          }
-        },
         "text-1": {
           "type": "text",
           "settings": {
             "heading": "Visit",
             "text": "<p>Add your address and opening hours here.</p>"
           }
+        },
+        "menu-1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Books",
+            "menu": "footer"
+          }
+        },
+        "menu-2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "main-menu"
+          }
+        },
+        "newsletter-1": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "One letter a month",
+            "text": "<p>New books, events and the odd argument about endings.</p>"
+          }
         }
       },
       "block_order": [
-        "newsletter-1",
+        "text-1",
         "menu-1",
         "menu-2",
-        "text-1"
+        "newsletter-1"
       ],
       "settings": {
         "show_social": true,

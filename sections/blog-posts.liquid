@@ -11,7 +11,7 @@
       {%- endif -%}
     </div>
 
-    <div class="grid grid--articles">
+    <div class="journal">
       {%- for article in blog.articles limit: section.settings.posts_to_show -%}
         <article class="article-card" data-animate>
           {%- if article.image -%}

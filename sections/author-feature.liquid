@@ -1,0 +1,118 @@
+{%- comment -%}
+  One author: a picture, a few lines, and their books standing next to each other.
+{%- endcomment -%}
+{%- liquid
+  assign heights = '100,86,93,80' | split: ','
+  assign books = section.settings.collection.products
+  assign limit = section.settings.books_to_show
+-%}
+<section class="section color-{{ section.settings.color_scheme }} color-scheme">
+  <div class="author-feature page-width">
+    <div class="author-feature__media media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1800
+          | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200, 1500, 1800', sizes: '(min-width: 990px) 45vw, 100vw', alt: section.settings.image.alt
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    <div class="author-feature__content">
+      {%- if section.settings.label != blank -%}<p class="author-feature__label">{{ section.settings.label | escape }}</p>{%- endif -%}
+      <h2 class="h1">{{ section.settings.name | escape }}</h2>
+      <div class="author-feature__text">{{ section.settings.text }}</div>
+
+      <ul class="shelf shelf--small" role="list">
+        {%- for product in books limit: limit -%}
+          <li class="shelf__item" style="--r: {{ product.featured_image.aspect_ratio | default: 0.66 }}; --k: {{ heights[forloop.index0] }};">
+            <a class="shelf__book" href="{{ product.url }}">
+              {%- render 'book', image: product.featured_image, sizes: '(min-width: 990px) 11rem, 30vw', alt: '' -%}
+              <span class="shelf__caption"><span class="shelf__title">{{ product.title | escape }}</span></span>
+            </a>
+          </li>
+        {%- else -%}
+          {%- for i in (1..limit) -%}
+            <li class="shelf__item" style="--r: 0.66; --k: {{ heights[forloop.index0] }};">
+              <span class="shelf__book">{%- render 'book' -%}</span>
+            </li>
+          {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if section.settings.button_label != blank -%}
+        <a class="button button--outline" href="{{ section.settings.button_link | default: section.settings.collection.url | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.author-feature.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.author-feature.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:sections.author-feature.settings.label.label",
+      "default": "Author of the month"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:sections.author-feature.settings.name.label",
+      "default": "Author name"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.author-feature.settings.text.label",
+      "default": "<p>Introduce the author in two or three sentences.</p>"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.author-feature.settings.collection.label",
+      "info": "t:sections.author-feature.settings.collection.info"
+    },
+    {
+      "type": "range",
+      "id": "books_to_show",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "t:sections.author-feature.settings.books_to_show.label",
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.author-feature.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.author-feature.settings.button_link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.author-feature.settings.color_scheme.label",
+      "default": "scheme_2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.author-feature.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

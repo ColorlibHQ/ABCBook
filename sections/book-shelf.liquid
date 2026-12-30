@@ -1,0 +1,133 @@
+{%- comment -%}
+  The opening of the shop: one large sentence and a row of books on a shelf. The books come from
+  a collection, so changing the shelf is a matter of reordering that collection.
+{%- endcomment -%}
+{%- liquid
+  assign heights = '94,82,100,88,74,96,84,78,92,86,98,80' | split: ','
+  assign count = section.settings.books_to_show
+  assign books = section.settings.collection.products
+-%}
+<section class="book-shelf color-{{ section.settings.color_scheme }} color-scheme">
+  <div class="book-shelf__intro page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="h0 book-shelf__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="book-shelf__aside">
+      {{ section.settings.text }}
+      {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
+        <div class="button-group">
+          {%- if section.settings.button_label != blank -%}
+            <a class="button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+          {%- endif -%}
+          {%- if section.settings.button_label_2 != blank -%}
+            <a class="button button--outline" href="{{ section.settings.button_link_2 | default: routes.collections_url }}">{{ section.settings.button_label_2 | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <ul class="shelf" role="list" style="--count: {{ count }};">
+    {%- for product in books limit: count -%}
+      {%- assign place = forloop.index0 | modulo: 12 -%}
+      <li class="shelf__item" style="--r: {{ product.featured_image.aspect_ratio | default: 0.66 }}; --k: {{ heights[place] }};">
+        <a class="shelf__book" href="{{ product.url }}">
+          {%- if forloop.index <= 6 -%}
+            {%- render 'book', image: product.featured_image, sizes: '(min-width: 750px) 18vw, 9rem', alt: '', first: true -%}
+          {%- else -%}
+            {%- render 'book', image: product.featured_image, sizes: '(min-width: 750px) 18vw, 9rem', alt: '' -%}
+          {%- endif -%}
+          <span class="shelf__caption">
+            <span class="shelf__title">{{ product.title | escape }}</span>
+            <span class="shelf__author">{% render 'book-author', product: product %}</span>
+            <span class="shelf__price">
+              {%- if product.price_varies %}{{ 'products.product.price_from' | t }} {% endif %}{{ product.price_min | money -}}
+            </span>
+          </span>
+        </a>
+      </li>
+    {%- else -%}
+      {%- for i in (1..count) -%}
+        {%- assign place = forloop.index0 | modulo: 12 -%}
+        <li class="shelf__item" style="--r: 0.66; --k: {{ heights[place] }};">
+          <span class="shelf__book">
+            {%- render 'book' -%}
+            <span class="shelf__caption"><span class="shelf__title">{{ 'onboarding.product_title' | t }}</span></span>
+          </span>
+        </li>
+      {%- endfor -%}
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.book-shelf.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.book-shelf.settings.heading.label",
+      "info": "t:sections.book-shelf.settings.heading.info",
+      "default": "Books worth <em>staying up late</em> for"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.book-shelf.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.book-shelf.settings.button_label.label",
+      "default": "Shop new books"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.book-shelf.settings.button_link.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "t:sections.book-shelf.settings.button_label_2.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "t:sections.book-shelf.settings.button_link_2.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.book-shelf.settings.header__1.content"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.book-shelf.settings.collection.label",
+      "info": "t:sections.book-shelf.settings.collection.info"
+    },
+    {
+      "type": "range",
+      "id": "books_to_show",
+      "min": 5,
+      "max": 12,
+      "step": 1,
+      "label": "t:sections.book-shelf.settings.books_to_show.label",
+      "default": 7
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.book-shelf.settings.color_scheme.label",
+      "default": "scheme_2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.book-shelf.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}
