@@ -1,150 +1,237 @@
-# ABC Book — free Shopify theme for bookshops
-
-A free Shopify theme for bookshops, publishers and anyone selling a catalogue
-where the author and the rating matter as much as the price. Built on Online
-Store 2.0 theme blocks, with no jQuery, no CSS framework and nothing fetched from
-a third-party CDN.
+<h1 align="center">ABC Book — free Shopify theme for bookshops</h1>
 
 <p align="center">
-  <a href="https://preview.colorlib.com/theme/abcbook/"><strong>Live preview</strong></a> ·
+  An open-source Shopify theme for bookshops, publishers and authors, rebuilt in 2026
+  on Online Store 2.0 theme blocks.<br>
+  No jQuery, no CSS framework, no third-party assets — one stylesheet and one ES module.
+</p>
+
+<p align="center">
+  <a href="https://preview.colorlib.com/theme/abcbook-shopify/"><strong>Live preview</strong></a> ·
   <a href="https://downloads.colorlib.com/theme/abcbook-shopify-theme.zip"><strong>Download the theme</strong></a> ·
-  <a href="https://colorlib.com/wp/free-best-shopify-themes/"><strong>More free Shopify themes</strong></a>
+  <a href="https://colorlib.com/wp/themes/abc-book-free-shopify-bookstore-theme/"><strong>Theme page &amp; FAQ</strong></a>
 </p>
 
 <p align="center">
   <img alt="Shopify theme check: 0 offenses" src="https://img.shields.io/badge/theme%20check-0%20offenses-success">
   <img alt="Online Store 2.0" src="https://img.shields.io/badge/Online%20Store-2.0%20theme%20blocks-5A31F4">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success">
+  <img alt="Theme size 120 KB" src="https://img.shields.io/badge/size-120%20KB-informational">
 </p>
 
 <p align="center">
-  <img src=".github/screenshots/hero.jpg" alt="ABC Book — homepage">
+  <img src=".github/screenshots/hero.jpg" alt="ABC Book free Shopify theme: homepage with book covers standing on a shelf">
 </p>
 
 ## Preview
 
-**[preview.colorlib.com/theme/abcbook](https://preview.colorlib.com/theme/abcbook/)**
+**[preview.colorlib.com/theme/abcbook-shopify](https://preview.colorlib.com/theme/abcbook-shopify/)**
 
-The preview is a static build of the same design rather than a live storefront.
-It and this theme share `assets/base.css` — literally the same file — so what you
-see there is what the Liquid renders.
+The demo runs this repository's own Liquid, CSS and JavaScript in your browser, with a sample
+bookshop standing in for Shopify. The cart, filters, sorting, search, gift cards and all three
+styles work. Checkout, payments and customer accounts belong to Shopify, so the demo stops there.
 
 | | |
 |---|---|
-| <img src=".github/screenshots/collection-page.jpg" width="420" alt="Shop page with genre, format and price filters"> | <img src=".github/screenshots/product-page.jpg" width="420" alt="Product page with format options and a star rating"> |
-| **Shop** — filter by genre, format and price | **Product** — built from movable theme blocks |
-| <img src=".github/screenshots/cart-drawer.jpg" width="420" alt="Ajax basket drawer over the storefront"> | <img src=".github/screenshots/blog-page.jpg" width="420" alt="Blog listing page"> |
-| **Basket drawer** — ajax, no page reload | **Blog** — plus about, contact and full customer accounts |
+| <img src=".github/screenshots/collection-page.jpg" width="420" alt="Collection page with book covers of different heights standing on shelves"> | <img src=".github/screenshots/product-page.jpg" width="420" alt="Product page with a book cover, format cards with prices and the author's name"> |
+| **Collection page** — whole covers, author, formats and price | **Product page** — each format is a card with its own price |
+| <img src=".github/screenshots/cart-drawer.jpg" width="420" alt="Cart drawer sliding in over the shop"> | <img src=".github/screenshots/look-inside.jpg" width="420" alt="Extract from a book, set like a printed page"> |
+| **Cart drawer** — no page reload | **Look inside** — an extract, set like a page |
+| <img src=".github/screenshots/style-reading-room.jpg" width="420" alt="Homepage in the Reading Room style, dark with warm light text"> | <img src=".github/screenshots/style-storytime.jpg" width="420" alt="Homepage in the Storytime style, bright with rounded lettering"> |
+| **Reading Room** — a dark, quiet shop | **Storytime** — a bright children's bookshop |
+
+<p align="center">
+  <img src=".github/screenshots/mobile-view.jpg" width="270" alt="ABC Book Shopify theme on a phone">
+  <br><b>Mobile</b> — a shelf you can swipe, drawer navigation, thumb-sized tap targets
+</p>
 
 <details>
-<summary>The whole homepage, and the mobile layout</summary>
+<summary>The whole homepage</summary>
 <br>
-<img src=".github/screenshots/homepage-full.jpg" width="720" alt="Full-length homepage">
-<img src=".github/screenshots/mobile-view.jpg" width="270" alt="Mobile layout">
+<img src=".github/screenshots/homepage-full.jpg" width="720" alt="Full-length screenshot of the ABC Book Shopify theme homepage">
 </details>
+
+The books, authors, publishers and covers in the demo are invented. Photos come from
+[Unsplash](https://unsplash.com/) and are
+[credited here](https://preview.colorlib.com/theme/abcbook-shopify/pages/credits). Neither the
+covers nor the photos are part of the theme.
 
 ## What you get
 
-- **Genre tabs** — a homepage grid where each tab is one of your collections.
-  Every panel renders with the page, so switching costs no request and works with
-  JavaScript disabled. Full ARIA tabs pattern, including arrow-key navigation.
-- **Author and rating on every card** — the theme maps Shopify's `vendor` to the
-  author and reads `reviews.rating`, so a book card shows what a book buyer scans
-  for. Both are theme settings, so a merchant who does not want them can turn
-  them off.
-- **Portrait covers** — the card image ratio ships as `tall` (2:3), the shape a
-  book actually is, rather than the square a furniture theme wants.
-- **Filterable collections** — filter and sort through Shopify's free
-  first-party Search & Discovery app.
-- **Product pages built from blocks** — title, vendor, price, variant picker,
-  quantity, buy buttons, stock status, description and collapsible rows, each one
-  movable in the editor.
-- **Ajax cart drawer** with quick add straight from the grid.
-- **Predictive search** — product, collection, article and page suggestions.
-- **Page banners with breadcrumbs** on every inner page, marked up as
-  `BreadcrumbList`.
+- **Covers shown whole** — every cover keeps its own proportions and stands on a shelf, so a tall
+  novel and a square picture book look right next to each other. A setting switches to cropped
+  pictures for shops that sell more than books.
+- **Three complete styles** — ABC Book (white, navy and red), Reading Room (dark) and Storytime
+  (bright, rounded lettering). Each has four colour schemes you can apply per section.
+- **Formats as cards** — hardcover, paperback, ebook and audiobook, each with its own price.
+- **Book details** — ISBN, pages, publisher, publication date, language, size and reading age.
+- **Look inside** — an extract that opens over the page, set like print.
+- **Homepage sections for bookshops** — a shelf of new books, staff picks with a note from
+  the bookseller, first lines, author feature, genre index, genre tabs and an events list that
+  hides dates that have passed.
+- **Search and genres always at hand** — a search field in the header, suggestions as you type,
+  and a genre menu that shows covers.
+- **Filterable catalogue** — author, format, price and anything else you set up in Shopify's
+  free Search & Discovery app.
+- **Gift cards** — recipient, message and delivery date, with a QR code on the card itself.
+- **Local pickup and Shop Pay Installments**, shown when your store has them switched on.
+- **Testimonials, video, questions and answers, newsletter** and more sections to add.
 - **Multi-currency and multi-language** through Shopify Markets.
-- **Four editable colour schemes** applied per section, plus font pickers,
-  spacing, corner radius, card and star-colour controls.
 
-## Install
+## Setting up books
 
-Upload `abcbook-shopify-theme.zip` in **Online Store → Themes → Add theme →
-Upload zip file**. Do not unzip it first — Shopify expects the archive. Then
-**Customize** to set your logo, colours and menus, and **Publish**.
+The theme works without any of this. A product with only a title, a price and a cover looks
+finished, and anything you leave empty is hidden.
+
+### ISBN
+
+Shopify has a standard metafield for ISBNs, and the theme uses it, so other apps and sales
+channels can read the same value.
+
+1. Go to **Settings → Metafields and metaobjects → Products** (and **Variants**) and add
+   Shopify's standard definition called **ISBN** (`facts.isbn`).
+2. Enter 10 or 13 digits. Hyphens are optional.
+
+Each format of a book normally has its own ISBN, so put it on the variant. If the chosen variant
+has none, the theme shows the product's ISBN.
+
+### Everything else
+
+Shopify has no standard definition for authors, publishers and the like. Add these yourself in
+**Settings → Metafields and metaobjects → Products**, with exactly this namespace and key:
+
+| Namespace and key | Type | Where it shows |
+|---|---|---|
+| `custom.author` | Single line text, one value or a list | Cards, product page, cart, search. Without it the theme shows the vendor. |
+| `custom.author_bio` | Multi-line text or rich text | About the author block |
+| `custom.author_photo` | File (image) | About the author block |
+| `custom.publisher` | Single line text | Book details |
+| `custom.pages` | Integer | Book details |
+| `custom.published` | Date | Book details |
+| `custom.language` | Single line text | Book details |
+| `custom.size` | Single line text, for example `130 × 198 mm` | Book details |
+| `custom.reading_age` | Single line text, for example `6 to 9` | Book details |
+| `custom.extract` | Multi-line text | Look inside block. Its first paragraph can be shown in the First lines section. |
+
+Star ratings come from `reviews.rating` and `reviews.rating_count`, which Shopify's standard
+review metafields define and most review apps fill in. Without ratings, no stars are shown.
+
+### Other things the demo uses
+
+- **Formats** are an ordinary product option, named **Format** in the demo.
+- **Genres** are collections. Add them to the main menu to get the genre row with covers.
+- **Author and format filters** are switched on in Shopify's free **Search & Discovery** app,
+  under **Filters**. The author filter is made from the `custom.author` metafield. Once it
+  exists, turn on **Link to all books by the author** in the *Author and rating* block, and the
+  name on a product page leads to the author's other books.
+- **The back cover** is the second picture of a product. It shows when the pointer is over a card.
+
+## What it is, technically
+
+ABC Book 2.0 is a **theme-blocks theme** — the newest Shopify theme architecture, the same
+generation as Shopify's Horizon themes. Merchants can add, remove, reorder and nest blocks
+inside sections directly in the theme editor, including on the product page.
+
+## Installing
+
+Download [`abcbook-shopify-theme.zip`](https://downloads.colorlib.com/theme/abcbook-shopify-theme.zip)
+and upload it in **Online Store → Themes → Add theme → Upload zip file**. Do not unzip it
+first — Shopify expects the archive. Then click **Customize** to set your logo, colours and
+menus, and **Publish** when you are happy.
 
 To work on it locally:
 
 ```bash
 npm install -g @shopify/cli
-shopify theme dev --store your-store.myshopify.com
-shopify theme check                                  # currently: 0 offenses
-shopify theme push
+shopify theme dev --store your-store.myshopify.com   # live preview
+shopify theme check                                  # lint (currently: 0 offenses)
+shopify theme push                                   # upload
 ```
-
-## Setting it up as a bookshop
-
-Nothing here is required, but this is what the demo assumes:
-
-| Shopify field | Used as |
-|---|---|
-| Product **vendor** | the author, shown under the title on cards and the product page |
-| `reviews.rating` metafield | the star rating on cards (any review app that writes the standard metafield) |
-| Product **type** or collection | genre — the homepage tabs are collections |
-| Variant option | format: Hardcover / Paperback / Ebook / Audiobook |
-
-Turn **Vendor** and **Rating** on or off under *Theme settings → Product cards*,
-where the star colour also lives.
 
 ## Structure
 
 ```
 assets/          base.css (design system), theme.js (custom elements)
-blocks/          14 theme blocks — reusable and nestable across sections
-config/          settings_schema.json, settings_data.json (4 colour schemes)
+blocks/          17 theme blocks — reusable and nestable across sections
+config/          settings_schema.json, settings_data.json (3 styles, 4 colour schemes each)
 layout/          theme.liquid, password.liquid
-locales/         en.default.json, en.default.schema.json
-sections/        40 sections + 2 section groups (header, footer)
-snippets/        18 shared partials (product card, price, cart, facets, rating…)
-templates/       19 JSON templates + gift_card.liquid
+locales/         en.default.json (164 storefront strings)
+                 en.default.schema.json (557 theme-editor strings)
+sections/        39 sections + 2 section groups (header, footer)
+snippets/        26 shared partials (book, product card, price, cart, facets, schema…)
+templates/       13 JSON templates + gift_card.liquid
 ```
 
-Two sections are worth knowing about:
+### Theme blocks
 
-| Section | What it does |
-|---|---|
-| `page-header` | The image banner on every inner page: title, breadcrumb trail, `BreadcrumbList` JSON-LD. |
-| `tabbed-collections` | The genre grid. Panels render server-side, so the grid works with JavaScript off and tab switching costs no request. |
+`blocks/` holds blocks merchants can place in any section that accepts `@theme`:
 
-## Shared design system
+`title` `byline` `price` `variant-picker` `quantity` `buy-buttons` `inventory` `description`
+`book-details` `look-inside` `about-author` `accordion` `heading` `text` `button` `image` `group`
 
-`assets/base.css` is the same stylesheet the
-[Furn](https://github.com/ColorlibHQ/Furn) and
-[Fashe](https://github.com/ColorlibHQ/Fashe) Shopify themes are built on. Only
-the theme settings differ — colours, type, radius, heading case.
+`group` accepts child blocks, so layouts can be nested without code.
 
-The [ABC Book HTML template](https://preview.colorlib.com/theme/abcbook/) is a
-static build of this same design system: its `assets/css/style.css` is a token
-block plus this file copied verbatim, and `build/check-tokens.py` there fails if
-its tokens ever stop matching `config/settings_data.json`. The preview is
-therefore an honest picture of what this theme renders, not an approximation.
+### JavaScript
 
-## Notes
+One ES module, ~900 lines, all behaviour as custom elements that no-op when their
+element is absent:
 
-- `shopify theme check`: 98 files, 0 errors, 0 warnings.
-- Two asset files, no build step, no minification, no Sass — what you see in
-  Shopify's code editor is what runs.
-- English only. Both locale files are complete and fully keyed, so adding a
-  language is a translation job rather than a code one.
-- Not yet rendered against a live store with real inventory.
+`quantity-input` `cart-drawer` `cart-page` `product-form` `product-info` `product-gallery`
+`pickup-availability` `recipient-form` `product-recommendations` `predictive-search`
+`announcement-rotator` `carousel-nav` `video-player` `facet-filters` `collection-tabs`
+
+Filtering, cart updates and search results use the Section Rendering API, so Liquid
+stays the single source of truth for markup.
+
+### Performance notes
+
+- One stylesheet and one module script (about 23 KB compressed together). Nothing is loaded
+  from third parties; the only other script is Shopify's own storefront events library.
+- All images use `image_tag` with `srcset`, `sizes`, explicit dimensions and lazy
+  loading; the first covers on a page are loaded first.
+- Spines, page edges and shelves are plain CSS, so they add no pictures to download.
+- Drawers and the extract are native `<dialog>`, so focus trapping, `Esc` and inert
+  backgrounds are free.
+- Motion is disabled under `prefers-reduced-motion`.
+
+### SEO and structured data
+
+Book, Product, BlogPosting and BreadcrumbList JSON-LD, a clean heading order, canonical URLs,
+Open Graph and Twitter card tags, and responsive images with alt text taken from your product
+data. A product with an author is described as a book, with its publisher, page count,
+publication date and ISBN when you have filled them in.
+
+### Accessibility
+
+Skip link, visible focus rings, labelled form inputs, `aria-current` navigation,
+24px+ touch targets, genre tabs that work with the arrow keys, and alt text driven by
+`image.alt` throughout.
+
+## Upgrading from 1.x
+
+Add 2.0 as a new theme next to the one your store uses now. Set your logo, menus, colours and
+content in the editor, check it in the preview, then publish it. Settings from 1.x cannot be
+carried over, because the sections are different.
+
+The old login, register and order pages are gone because Shopify has deprecated them. Customers
+sign in through Shopify's own customer accounts instead.
+
+If you used the vendor as the author, nothing changes: the theme still shows it when a product
+has no `custom.author`.
+
+## Known gaps
+
+- Only English ships. Both locale files are complete and fully keyed, so adding a
+  language is a matter of translating `en.default.json` and `en.default.schema.json`.
+- Not yet run on a live store. It is tested by rendering the theme's own Liquid files with
+  sample products in a local preview, plus `shopify theme check`.
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `shopify theme check` before opening a
+PR; the theme is at zero offenses and should stay there.
 
 ## Licence
 
 Free to use and modify on any number of Shopify stores, including client stores.
 The one thing we ask is that you do not repackage and resell the theme itself.
-
-## Credits
-
-Built by [Colorlib](https://colorlib.com). Architecture shared with the
-[Furn](https://github.com/ColorlibHQ/Furn) and
-[Fashe](https://github.com/ColorlibHQ/Fashe) Shopify themes.

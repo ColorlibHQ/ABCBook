@@ -2,6 +2,50 @@
 
 All notable changes to the ABC Book Shopify theme.
 
+## 2.0.0 — 2026-12-30
+
+### Read before updating
+- **Customer accounts.** Shopify has deprecated legacy customer accounts, so this version no
+  longer contains the old login, register, order and address pages. A store that still uses
+  legacy accounts is moved to Shopify's current customer accounts when it publishes a theme
+  without those pages. Customers then sign in with a code sent by email instead of a password.
+- **New design.** Every page has a new layout, and settings from 1.x are not carried over. Add
+  2.0 next to your live theme, set it up in the editor, then publish it.
+- **Authors.** The author now comes from the `custom.author` metafield. Products without one still
+  show their vendor, so a store set up for 1.x keeps its author names.
+
+### Added
+- Covers are shown whole, in their own proportions, with a spine and a page edge. They stand on a
+  shelf in product grids, on the product page and in the cart.
+- Sections: book shelf, staff picks, genre index, first lines, author feature, events, testimonials,
+  video, questions and answers, and local pickup availability.
+- Blocks for product pages: author and rating, book details (ISBN, pages, publisher, publication
+  date, language, size, reading age), look inside, and about the author.
+- Book details use Shopify's standard ISBN metafield, for each format or for the whole book.
+- Formats are shown as cards, each with its own price, and as a line under the author in grids.
+- Search field in the header, and a genre menu that shows covers from the linked collection.
+- Three complete styles, each with four colour schemes: ABC Book, Reading Room and Storytime.
+- Search engines are told that a product is a book, with its author, publisher, pages and ISBN.
+- Gift cards: send to someone else, with a message and a delivery date. The gift card page now
+  has a QR code, a copy button and Apple Wallet.
+- Shop Pay Installments on the product page and in the cart, for stores that have it.
+- Quick add with formats: choose hardcover or paperback without opening the product.
+- Minimum, maximum and step quantities on product pages and in the cart, where a product has them.
+- Shopify's standard storefront events, so apps and assistants can follow and update the cart.
+
+### Changed
+- New typography and colours. Every text and button colour in the three styles meets WCAG AA.
+- Filters are in a drawer on every screen size, show the number of matching products, and are
+  announced to screen readers.
+- Changing the format updates price, ISBN, stock, instalments and pickup without reloading the page.
+- Genre tabs show a row of covers standing on one shelf.
+- Breadcrumbs are above the page title. On product pages they can be switched off.
+
+### Removed
+- Legacy customer account templates and sections (see above).
+- The photo banner at the top of inner pages, and the scrolling text section.
+- The vendor block. The author and rating block replaces it.
+
 ## 1.0.1 — 2026-12-30
 
 ### Fixed
