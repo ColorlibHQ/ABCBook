@@ -1,92 +1,51 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero",
+    "slideshow": {
+      "type": "slideshow",
       "blocks": {
-        "eyebrow": {
-          "type": "text",
+        "slide-1": {
+          "type": "slide",
           "settings": {
-            "text": "<p>Independent since 1998</p>",
-            "alignment": "left"
+            "heading": "New season,\nfewer pieces",
+            "text": "<p>Clothes to wear often and keep for years.</p>",
+            "button_label": "Shop new arrivals",
+            "button_label_2": "All categories",
+            "position": "bottom-left",
+            "text_color": "light",
+            "overlay": 35
           }
         },
-        "heading": {
-          "type": "heading",
+        "slide-2": {
+          "type": "slide",
           "settings": {
-            "heading": "Books worth the shelf space",
-            "size": "h0",
-            "alignment": "left"
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Everything here is on a shelf somewhere in the building, and somebody here has read it.</p>",
-            "alignment": "left"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "label": "Browse the shop",
-            "style": "solid",
-            "alignment": "left"
+            "heading": "Built around\none good jacket",
+            "text": "<p>Tailoring that works on a Tuesday.</p>",
+            "button_label": "Shop tailoring",
+            "position": "bottom-left",
+            "text_color": "light",
+            "overlay": 35
           }
         }
       },
       "block_order": [
-        "eyebrow",
-        "heading",
-        "text",
-        "button"
+        "slide-1",
+        "slide-2"
       ],
       "settings": {
-        "height": 90,
-        "overlay_opacity": 0,
-        "content_position": "left",
-        "boxed": true,
-        "color_scheme": "scheme_1"
+        "label": "Featured collections",
+        "height": "full",
+        "autoplay": false,
+        "interval": 6,
+        "color_scheme": "scheme_3"
       }
     },
-    "tabbed-collections": {
-      "type": "tabbed-collections",
-      "blocks": {
-        "tab-1": {
-          "type": "tab",
-          "settings": {
-            "label": "Fiction"
-          }
-        },
-        "tab-2": {
-          "type": "tab",
-          "settings": {
-            "label": "Sci-fi"
-          }
-        },
-        "tab-3": {
-          "type": "tab",
-          "settings": {
-            "label": "Mystery"
-          }
-        },
-        "tab-4": {
-          "type": "tab",
-          "settings": {
-            "label": "History"
-          }
-        }
-      },
-      "block_order": [
-        "tab-1",
-        "tab-2",
-        "tab-3",
-        "tab-4"
-      ],
+    "new-arrivals": {
+      "type": "featured-collection",
       "settings": {
-        "heading": "Browse by genre",
+        "heading": "New arrivals",
         "heading_size": "h2",
-        "description": "<p>The pieces our customers come back for, across every room in the house.</p>",
-        "products_to_show": 4,
+        "layout": "grid",
+        "products_to_show": 8,
         "columns": 4,
         "columns_mobile": "2",
         "show_view_all": true,
@@ -94,57 +53,8 @@
         "color_scheme": "scheme_1"
       }
     },
-    "image-with-text": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "An independent since 1998"
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>We are a bookshop first and a website second. Everything listed here is on a shelf somewhere in the building, and somebody here has read it.</p><p>No algorithmic front table, no paid placement. If it is on our home page it is because a bookseller put it there.</p>"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "label": "Browse the shop",
-            "style": "solid"
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "text",
-        "button"
-      ],
-      "settings": {
-        "image_ratio": "landscape",
-        "image_position": "left",
-        "vertical_alignment": "center",
-        "color_scheme": "scheme_2"
-      }
-    },
-    "featured-collection": {
-      "type": "featured-collection",
-      "settings": {
-        "heading": "Highest rated this season",
-        "heading_size": "h2",
-        "description": "<p>Hand-picked pieces that sit well with what you have been looking at.</p>",
-        "layout": "grid",
-        "products_to_show": 8,
-        "columns": 4,
-        "columns_mobile": "2",
-        "show_view_all": true,
-        "color_scheme": "scheme_1"
-      }
-    },
-    "collection-list": {
-      "type": "collection-list",
+    "collection-index": {
+      "type": "collection-index",
       "blocks": {
         "collection-1": {
           "type": "collection",
@@ -161,87 +71,124 @@
         "collection-4": {
           "type": "collection",
           "settings": {}
+        },
+        "collection-5": {
+          "type": "collection",
+          "settings": {}
         }
       },
       "block_order": [
         "collection-1",
         "collection-2",
         "collection-3",
-        "collection-4"
+        "collection-4",
+        "collection-5"
       ],
       "settings": {
         "heading": "Shop by category",
-        "heading_size": "h2",
-        "image_ratio": "square",
-        "title_position": "on",
-        "columns": 4,
-        "columns_mobile": "2",
-        "color_scheme": "scheme_1"
+        "show_count": true,
+        "color_scheme": "scheme_2"
       }
     },
-    "multicolumn": {
-      "type": "multicolumn",
+    "story": {
+      "type": "image-with-text",
       "blocks": {
-        "column-1": {
-          "type": "column",
+        "heading": {
+          "type": "heading",
           "settings": {
-            "heading": "Free delivery over $35",
-            "text": "<p>Posted within a day, tracked to your door.</p>"
+            "heading": "Made slowly, on purpose",
+            "size": "h1"
           }
         },
-        "column-2": {
-          "type": "column",
+        "text": {
+          "type": "text",
           "settings": {
-            "heading": "Chosen by readers",
-            "text": "<p>Every title on this site was read by someone who works here.</p>"
+            "text": "<p>We make small runs with family workshops, and we repair what we sell. If a seam gives way, send it back and we will fix it.</p>"
           }
         },
-        "column-3": {
-          "type": "column",
+        "button": {
+          "type": "button",
           "settings": {
-            "heading": "30 day returns",
-            "text": "<p>Changed your mind? Send it back, no questions.</p>"
+            "label": "How we work",
+            "style": "outline"
           }
         }
       },
       "block_order": [
-        "column-1",
-        "column-2",
-        "column-3"
+        "heading",
+        "text",
+        "button"
       ],
       "settings": {
-        "heading": "Why buy from us",
-        "alignment": "center",
-        "color_scheme": "scheme_2"
-      }
-    },
-    "blog-posts": {
-      "type": "blog-posts",
-      "settings": {
-        "heading": "From the workshop",
-        "blog": "news",
-        "posts_to_show": 3,
-        "show_excerpt": true,
+        "width": "full",
+        "image_ratio": "landscape",
+        "image_position": "right",
+        "vertical_alignment": "center",
         "color_scheme": "scheme_1"
       }
     },
-    "newsletter": {
-      "type": "newsletter",
+    "best-sellers": {
+      "type": "featured-collection",
       "settings": {
-        "heading": "Join the list",
-        "text": "<p>New pieces, restocks and the occasional workshop story.</p>",
-        "color_scheme": "scheme_4"
+        "heading": "Worn on repeat",
+        "heading_size": "h2",
+        "layout": "carousel",
+        "products_to_show": 8,
+        "columns": 4,
+        "columns_mobile": "2",
+        "show_view_all": true,
+        "view_all_label": "View all",
+        "color_scheme": "scheme_1"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "testimonial-1",
+        "testimonial-2",
+        "testimonial-3"
+      ],
+      "settings": {
+        "heading": "What customers say",
+        "heading_size": "h2",
+        "per_row": 3,
+        "color_scheme": "scheme_2"
+      }
+    },
+    "journal": {
+      "type": "blog-posts",
+      "settings": {
+        "heading": "Journal",
+        "heading_size": "h2",
+        "blog": "news",
+        "posts_to_show": 3,
+        "show_excerpt": true,
+        "show_view_all": true,
+        "color_scheme": "scheme_1"
       }
     }
   },
   "order": [
-    "hero",
-    "tabbed-collections",
-    "image-with-text",
-    "featured-collection",
-    "collection-list",
-    "multicolumn",
-    "blog-posts",
-    "newsletter"
+    "slideshow",
+    "new-arrivals",
+    "collection-index",
+    "story",
+    "best-sellers",
+    "testimonials",
+    "journal"
   ]
 }
