@@ -21,13 +21,14 @@
           {%- for product in predictive_search.resources.products -%}
             <li>
               <a class="predictive-search__item predictive-search__item--product" href="{{ product.url }}">
-                {%- if product.featured_image -%}
-                  {{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', widths: '60, 120', sizes: '3.5rem', alt: product.featured_image.alt }}
-                {%- endif -%}
+                <span class="thumb">{% render 'book', image: product.featured_image, sizes: '4rem', alt: '' %}</span>
                 <span>
                   {{ product.title | escape }}
+                  <span class="predictive-search__author">{% render 'book-author', product: product %}</span>
                   {%- if settings.predictive_search_show_price -%}
-                    <span class="predictive-search__price">{{ product.price | money }}</span>
+                    <span class="predictive-search__price">
+                      {%- if product.price_varies %}{{ 'products.product.price_from' | t }} {% endif %}{{ product.price_min | money -}}
+                    </span>
                   {%- endif -%}
                 </span>
               </a>

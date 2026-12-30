@@ -1,0 +1,57 @@
+{%- comment -%}
+  Opens an extract from the book, set like a page. Text comes from the custom.extract metafield;
+  without one the block shows nothing.
+{%- endcomment -%}
+{%- assign extract = product.metafields.custom.extract -%}
+{%- if extract.value != blank -%}
+  {%- assign dialog_id = 'LookInside-' | append: block.id -%}
+  <div class="look-inside" {{ block.shopify_attributes }}>
+    <button type="button" class="button button--outline button--full" data-drawer-open="{{ dialog_id }}">
+      {% render 'icon', name: 'book' %}
+      {{ block.settings.label | escape }}
+    </button>
+
+    <dialog class="reader color-scheme" id="{{ dialog_id }}" aria-labelledby="{{ dialog_id }}-title">
+      <div class="reader__inner">
+        <button type="button" class="icon-button reader__close" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
+          {% render 'icon', name: 'close' %}
+        </button>
+        <p class="reader__running">{% render 'book-author', product: product %}</p>
+        <h2 class="h2" id="{{ dialog_id }}-title">{{ product.title | escape }}</h2>
+        <div class="reader__text" tabindex="0" role="region" aria-labelledby="{{ dialog_id }}-title">{% render 'metafield-text', field: extract %}</div>
+        {%- if block.settings.note != blank -%}
+          <p class="reader__note">{{ block.settings.note | escape }}</p>
+        {%- endif -%}
+      </div>
+    </dialog>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.look-inside.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blocks.look-inside.settings.label.label",
+      "default": "Look inside"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:blocks.look-inside.settings.note.label",
+      "info": "t:blocks.look-inside.settings.note.info"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks.look-inside.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.look-inside.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

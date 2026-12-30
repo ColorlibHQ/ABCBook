@@ -1,0 +1,32 @@
+{%- comment -%}
+  Long text from a metafield, as paragraphs. Works with multi-line text and with rich text.
+  Usage: {% render 'metafield-text', field: product.metafields.custom.extract %}
+{%- endcomment -%}
+{%- if field.type == 'rich_text_field' -%}
+  {{ field | metafield_tag }}
+{%- else -%}
+  {%- liquid
+    assign lines = field.value | escape | newline_to_br | split: '<br />'
+    assign started = false
+    for line in lines
+      assign text = line | strip
+      if text == blank
+        if started
+          echo '</p>'
+        endif
+        assign started = false
+      else
+        if started
+          echo '<br>'
+        else
+          echo '<p>'
+        endif
+        assign started = true
+        echo text
+      endif
+    endfor
+    if started
+      echo '</p>'
+    endif
+  -%}
+{%- endif -%}

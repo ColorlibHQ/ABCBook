@@ -13,7 +13,7 @@
       <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: 2;">
         {%- for recommendation in recommendations.products -%}
           <div data-animate>
-            {% render 'product-card', product: recommendation, sizes: '(min-width: 990px) 25vw, 50vw' %}
+            {% render 'product-card', product: recommendation %}
           </div>
         {%- endfor -%}
       </div>
@@ -59,16 +59,16 @@
       "max": 10,
       "step": 1,
       "label": "t:sections.product-recommendations.settings.products_to_show.label",
-      "default": 4
+      "default": 5
     },
     {
       "type": "range",
       "id": "columns",
       "min": 2,
-      "max": 5,
+      "max": 6,
       "step": 1,
       "label": "t:sections.product-recommendations.settings.columns.label",
-      "default": 4
+      "default": 5
     },
     {
       "type": "color_scheme",

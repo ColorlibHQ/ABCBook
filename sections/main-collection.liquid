@@ -2,6 +2,8 @@
   <section class="section section--listing color-{{ section.settings.color_scheme }} color-scheme">
     <s-view-event view-event-trigger="connect" view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"></s-view-event>
 
+    <div class="page-width">{% render 'breadcrumbs', title: collection.title %}</div>
+
     <header class="listing-header page-width">
       <h1>{{ collection.title | escape }}</h1>
       {%- if collection.description != blank and section.settings.show_description -%}
@@ -22,7 +24,7 @@
         >
           {%- for product in collection.products -%}
             <div data-animate>
-              {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw' %}
+              {% render 'product-card', product: product %}
             </div>
           {%- endfor -%}
         </div>
@@ -77,10 +79,10 @@
       "type": "range",
       "id": "columns_desktop",
       "min": 2,
-      "max": 5,
+      "max": 6,
       "step": 1,
       "label": "t:sections.main-collection.settings.columns_desktop.label",
-      "default": 4
+      "default": 5
     },
     {
       "type": "select",

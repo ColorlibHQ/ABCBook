@@ -1,0 +1,38 @@
+{%- comment -%}
+  A cover at its own proportions. The holder decides how large it gets, the picture decides its shape.
+  Usage: {% render 'book', image: product.featured_image, back: product.images[1], sizes: '20vw', alt: '' %}
+{%- endcomment -%}
+{%- if image == blank -%}
+  <span class="book book--blank" style="--r: 0.66"></span>
+{%- else -%}
+  {%- liquid
+    assign ratio = image.aspect_ratio | default: 0.66
+    assign show_back = false
+    if back != blank
+      assign difference = back.aspect_ratio | minus: ratio | abs
+      if difference < 0.05
+        assign show_back = true
+      endif
+    endif
+    assign loading = 'lazy'
+    assign priority = 'auto'
+    if first
+      assign loading = 'eager'
+      assign priority = 'high'
+    endif
+  -%}
+  <span class="book{% if ratio > 1.15 %} book--flat{% endif %}" style="--r: {{ ratio }}">
+    {{
+      image
+      | image_url: width: 1500
+      | image_tag: loading: loading, fetchpriority: priority, widths: '160, 240, 360, 540, 720, 960, 1200, 1500', sizes: sizes, alt: alt
+    }}
+    {%- if show_back -%}
+      {{
+        back
+        | image_url: width: 960
+        | image_tag: class: 'book__back', loading: 'lazy', widths: '160, 240, 360, 540, 720, 960', sizes: sizes, alt: ''
+      }}
+    {%- endif -%}
+  </span>
+{%- endif -%}

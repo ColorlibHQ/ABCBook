@@ -709,93 +709,6 @@ class CarouselNav extends HTMLElement {
 }
 define('carousel-nav', CarouselNav);
 
-class SlideShow extends HTMLElement {
-  connectedCallback() {
-    this.track = this.querySelector('.slideshow');
-    this.slides = Array.from(this.track?.children ?? []);
-    if (this.slides.length < 2) return;
-
-    this.counter = this.querySelector('[data-slide-current]');
-    this.playButton = this.querySelector('[data-slide-play]');
-    this.index = 0;
-    this.playing = this.dataset.autoplay === 'true' && !reducedMotion.matches;
-
-    this.addEventListener('click', this.onClick);
-    this.observer = new IntersectionObserver(this.onVisible, { root: this.track, threshold: 0.6 });
-    this.slides.forEach((slide) => this.observer.observe(slide));
-
-    // Opens the slide being edited in the theme editor, and holds it there.
-    this.addEventListener('shopify:block:select', (event) => {
-      this.held = true;
-      this.go(this.slides.indexOf(event.target), 'instant');
-    });
-    this.addEventListener('shopify:block:deselect', () => {
-      this.held = false;
-    });
-
-    this.timer = setInterval(() => {
-      const busy = this.held || document.hidden || this.matches(':hover, :focus-within');
-      if (this.playing && !busy) this.go(this.index + 1);
-    }, (Number(this.dataset.interval) || 6) * 1000);
-    this.syncPlay();
-  }
-
-  disconnectedCallback() {
-    clearInterval(this.timer);
-    this.observer?.disconnect();
-  }
-
-  onVisible = (entries) => {
-    entries.forEach((entry) => {
-      entry.target.toggleAttribute('inert', !entry.isIntersecting);
-      if (!entry.isIntersecting) return;
-      this.index = this.slides.indexOf(entry.target);
-      if (this.counter) this.counter.textContent = this.index + 1;
-    });
-  };
-
-  onClick = (event) => {
-    const direction = event.target.closest('[data-direction]');
-    if (direction) this.go(this.index + Number(direction.dataset.direction));
-    if (event.target.closest('[data-slide-play]')) {
-      this.playing = !this.playing;
-      this.syncPlay();
-    }
-  };
-
-  go(index, behavior = 'smooth') {
-    const slide = this.slides[(index + this.slides.length) % this.slides.length];
-    this.track.scrollTo({ left: slide.offsetLeft - this.track.offsetLeft, behavior });
-  }
-
-  syncPlay() {
-    if (!this.playButton) return;
-    this.playButton.classList.toggle('is-playing', this.playing);
-    this.playButton.setAttribute('aria-label', this.playing ? strings.pauseSlideshow : strings.playSlideshow);
-  }
-}
-define('slide-show', SlideShow);
-
-/* Category index -------------------------------------------------------- */
-
-// Pointing at a category name brings its picture forward.
-class CollectionIndex extends HTMLElement {
-  connectedCallback() {
-    this.addEventListener('pointerover', this.onPoint);
-    this.addEventListener('focusin', this.onPoint);
-    this.addEventListener('shopify:block:select', this.onPoint);
-  }
-
-  onPoint = (event) => {
-    const item = event.target.closest('[data-index]');
-    if (!item) return;
-    this.querySelectorAll('[data-index]').forEach((other) => {
-      other.classList.toggle('is-active', other.dataset.index === item.dataset.index);
-    });
-  };
-}
-define('collection-index', CollectionIndex);
-
 /* Video ----------------------------------------------------------------- */
 
 // The player, and anything YouTube or Vimeo load with it, waits for a click.
@@ -937,13 +850,15 @@ if (header) {
   setHeaderHeight();
   new ResizeObserver(setHeaderHeight).observe(header);
 
-  // See-through over the first section, solid as soon as the page moves under it.
-  if (header.classList.contains('header-wrapper--overlay')) {
-    const above = header.closest('.shopify-section')?.previousElementSibling;
-    const sync = () => header.classList.toggle('is-solid', window.scrollY > (above?.offsetHeight ?? 0) + 8);
-    sync();
-    window.addEventListener('scroll', sync, { passive: true });
-  }
+  // Reading down the page puts the row of genres away; turning back brings it out again.
+  let last = window.scrollY;
+  const sync = () => {
+    const now = Math.max(window.scrollY, 0);
+    if (Math.abs(now - last) < 6) return;
+    header.classList.toggle('is-compact', now > last && now > header.offsetHeight * 2);
+    last = now;
+  };
+  window.addEventListener('scroll', sync, { passive: true });
 }
 
 /* Collection tabs ------------------------------------------------------- */
@@ -987,4 +902,4 @@ class CollectionTabs extends HTMLElement {
     this.dispatchEvent(new Event('tabs:change', { bubbles: true }));
   }
 }
-customElements.define('collection-tabs', CollectionTabs);
+define('collection-tabs', CollectionTabs);

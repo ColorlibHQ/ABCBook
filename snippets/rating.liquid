@@ -1,4 +1,4 @@
-{%- if product.metafields.reviews.rating.value != blank -%}
+{%- if product.metafields.reviews.rating.value.rating > 0 -%}
   {%- liquid
     assign rating = product.metafields.reviews.rating.value
     assign rating_count = product.metafields.reviews.rating_count.value

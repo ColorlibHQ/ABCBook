@@ -8,9 +8,6 @@
   <carousel-nav class="products-section">
     <div class="section-header page-width">
       <div class="section-header__text">
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
-        {%- endif -%}
         {%- if section.settings.heading != blank -%}
           <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
         {%- endif -%}
@@ -35,7 +32,7 @@
     >
       {%- for product in products limit: limit -%}
         <div data-animate>
-          {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+          {% render 'product-card', product: product %}
         </div>
       {%- else -%}
         {%- for i in (1..limit) -%}
@@ -51,11 +48,6 @@
   "name": "t:sections.featured-collection.name",
   "tag": "section",
   "settings": [
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "t:sections.featured-collection.settings.eyebrow.label"
-    },
     {
       "type": "text",
       "id": "heading",
@@ -115,16 +107,16 @@
       "max": 24,
       "step": 1,
       "label": "t:sections.featured-collection.settings.products_to_show.label",
-      "default": 8
+      "default": 10
     },
     {
       "type": "range",
       "id": "columns",
       "min": 2,
-      "max": 5,
+      "max": 6,
       "step": 1,
       "label": "t:sections.featured-collection.settings.columns.label",
-      "default": 4
+      "default": 5
     },
     {
       "type": "select",

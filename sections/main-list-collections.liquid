@@ -6,19 +6,12 @@
   <div class="page-width">
     <div class="grid grid--columns" style="--columns: 3; --columns-mobile: 2;">
       {%- for collection in collections -%}
-        <a href="{{ collection.url }}" class="collection-card collection-card--below" data-animate>
-          <span class="media media--{{ section.settings.image_ratio }}">
-            {%- if collection.featured_image -%}
-              {{
-                collection.featured_image
-                | image_url: width: 1200
-                | image_tag: loading: 'lazy', widths: '200, 300, 450, 600, 900, 1200', sizes: '(min-width: 750px) 33vw, 50vw', alt: ''
-              }}
-            {%- else -%}
-              {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-            {%- endif -%}
+        <a href="{{ collection.url }}" class="collection-card" data-animate>
+          {% render 'collection-covers', collection: collection, ratio: section.settings.image_ratio %}
+          <span class="collection-card__content">
+            {{- collection.title | escape }}
+            <span class="collection-card__count">{{ 'general.filters.product_count' | t: count: collection.products_count }}</span>
           </span>
-          <span class="collection-card__content">{{ collection.title | escape }}</span>
         </a>
       {%- endfor -%}
     </div>
@@ -48,7 +41,7 @@
           "label": "t:sections.main-list-collections.settings.image_ratio.options__3.label"
         }
       ],
-      "default": "portrait"
+      "default": "landscape"
     },
     {
       "type": "color_scheme",

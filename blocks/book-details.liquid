@@ -1,0 +1,56 @@
+{%- comment -%}
+  The facts readers and librarians look for. The ISBN is Shopify's own standard metafield,
+  facts.isbn, taken from the chosen format first and then from the product. Shopify has no
+  standard definition for the rest, so those come from the custom namespace. Empty rows are left out.
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign facts = product.metafields.custom
+  assign isbn = variant.metafields.facts.isbn.value | default: product.metafields.facts.isbn.value
+  assign author = facts.author.value
+  if author.first
+    assign author = author | join: ', '
+  endif
+-%}
+{%- capture rows -%}
+  {%- if author != blank -%}<div><dt>{{ 'products.book.author' | t }}</dt><dd>{{ author | escape }}</dd></div>{%- endif -%}
+  {%- if facts.pages.value != blank -%}<div><dt>{{ 'products.book.pages' | t }}</dt><dd>{{ facts.pages.value }}</dd></div>{%- endif -%}
+  {%- if facts.publisher.value != blank -%}<div><dt>{{ 'products.book.publisher' | t }}</dt><dd>{{ facts.publisher.value | escape }}</dd></div>{%- endif -%}
+  {%- if facts.published.value != blank -%}<div><dt>{{ 'products.book.published' | t }}</dt><dd>{{ facts.published.value | date: format: 'date' }}</dd></div>{%- endif -%}
+  {%- if facts.language.value != blank -%}<div><dt>{{ 'products.book.language' | t }}</dt><dd>{{ facts.language.value | escape }}</dd></div>{%- endif -%}
+  {%- if facts.size.value != blank -%}<div><dt>{{ 'products.book.size' | t }}</dt><dd>{{ facts.size.value | escape }}</dd></div>{%- endif -%}
+  {%- if facts.reading_age.value != blank -%}<div><dt>{{ 'products.book.reading_age' | t }}</dt><dd>{{ facts.reading_age.value | escape }}</dd></div>{%- endif -%}
+  {%- if isbn != blank -%}<div><dt>{{ 'products.book.isbn' | t }}</dt><dd>{{ isbn | escape }}</dd></div>{%- endif -%}
+{%- endcapture -%}
+
+{%- if rows != blank -%}
+  <section class="book-details" data-fragment="details-{{ block.id }}" {{ block.shopify_attributes }}>
+    {%- if block.settings.heading != blank -%}
+      <h2 class="h4">{{ block.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <dl class="book-details__list">{{ rows }}</dl>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.book-details.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blocks.book-details.settings.heading.label",
+      "default": "Details"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks.book-details.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.book-details.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

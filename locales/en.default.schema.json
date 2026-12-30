@@ -43,101 +43,6 @@
     "predictive-search": {
       "name": "Search suggestions"
     },
-    "slideshow": {
-      "name": "Slideshow",
-      "settings": {
-        "label": {
-          "label": "Description for screen readers"
-        },
-        "height": {
-          "label": "Height",
-          "options__1": {
-            "label": "Medium"
-          },
-          "options__2": {
-            "label": "Large"
-          },
-          "options__3": {
-            "label": "Full screen"
-          }
-        },
-        "autoplay": {
-          "label": "Change slides automatically",
-          "info": "Stops while a customer points at the slideshow, and stays still for people who ask their device for less motion."
-        },
-        "interval": {
-          "label": "Seconds per slide"
-        },
-        "color_scheme": {
-          "label": "Colour scheme",
-          "info": "Sets the button colours."
-        }
-      },
-      "blocks": {
-        "slide": {
-          "name": "Slide",
-          "settings": {
-            "image": {
-              "label": "Image"
-            },
-            "image_mobile": {
-              "label": "Image on phones",
-              "info": "Optional. A portrait picture works best."
-            },
-            "heading": {
-              "label": "Heading"
-            },
-            "text": {
-              "label": "Text"
-            },
-            "button_label": {
-              "label": "First button label"
-            },
-            "button_link": {
-              "label": "First button link"
-            },
-            "button_label_2": {
-              "label": "Second button label"
-            },
-            "button_link_2": {
-              "label": "Second button link"
-            },
-            "position": {
-              "label": "Text position",
-              "options__1": {
-                "label": "Bottom left"
-              },
-              "options__2": {
-                "label": "Bottom centre"
-              },
-              "options__3": {
-                "label": "Middle left"
-              },
-              "options__4": {
-                "label": "Middle centre"
-              }
-            },
-            "text_color": {
-              "label": "Text colour",
-              "options__1": {
-                "label": "Light"
-              },
-              "options__2": {
-                "label": "Dark"
-              }
-            },
-            "overlay": {
-              "label": "Shade behind the text"
-            }
-          }
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Slideshow"
-        }
-      }
-    },
     "main-list-collections": {
       "name": "Collections list",
       "settings": {
@@ -160,6 +65,170 @@
     },
     "cart-drawer": {
       "name": "Cart drawer"
+    },
+    "events": {
+      "name": "Events",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "text": {
+          "label": "Text"
+        },
+        "hide_past": {
+          "label": "Hide events that are over"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "event": {
+          "name": "Event",
+          "settings": {
+            "date": {
+              "label": "Date",
+              "info": "Year, month and day, for example 2027-01-22."
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "place": {
+              "label": "Place"
+            },
+            "time": {
+              "label": "Time"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "link_label": {
+              "label": "Link label"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Events"
+        }
+      }
+    },
+    "author-feature": {
+      "name": "Author feature",
+      "settings": {
+        "image": {
+          "label": "Picture"
+        },
+        "label": {
+          "label": "Label"
+        },
+        "name": {
+          "label": "Author"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "collection": {
+          "label": "Books",
+          "info": "A collection with this author's books."
+        },
+        "books_to_show": {
+          "label": "Books to show"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Author feature"
+        }
+      }
+    },
+    "tabbed_collections": {
+      "name": "Tabbed collections",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "description": {
+          "label": "Description"
+        },
+        "products_to_show": {
+          "label": "Products per tab"
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "columns_mobile": {
+          "label": "Columns on mobile",
+          "options__1": {
+            "label": "1 column"
+          },
+          "options__2": {
+            "label": "2 columns"
+          }
+        },
+        "show_view_all": {
+          "label": "Show “View all” link"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tab",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "label": {
+              "label": "Tab label",
+              "info": "Defaults to the collection title."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Tabbed collections"
+        }
+      }
     },
     "video": {
       "name": "Video",
@@ -231,6 +300,57 @@
     "pickup-availability": {
       "name": "Pickup availability"
     },
+    "staff-picks": {
+      "name": "Staff picks",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "text": {
+          "label": "Text"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "pick": {
+          "name": "Pick",
+          "settings": {
+            "product": {
+              "label": "Book"
+            },
+            "note": {
+              "label": "Note",
+              "info": "One or two sentences, the way you would say it to a customer."
+            },
+            "name": {
+              "label": "Name"
+            },
+            "role": {
+              "label": "Role"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Staff picks"
+        }
+      }
+    },
     "main-cart": {
       "name": "Cart",
       "settings": {
@@ -259,6 +379,7 @@
         },
         "image_ratio": {
           "label": "Image ratio",
+          "info": "Without a picture of its own, a collection shows its first three books.",
           "options__1": {
             "label": "Square (1:1)"
           },
@@ -270,15 +391,6 @@
           },
           "options__4": {
             "label": "Landscape (4:3)"
-          }
-        },
-        "title_position": {
-          "label": "Title position",
-          "options__1": {
-            "label": "On image"
-          },
-          "options__2": {
-            "label": "Below image"
           }
         },
         "columns": {
@@ -378,49 +490,51 @@
     "cart-icon-bubble": {
       "name": "Cart count"
     },
-    "collection-index": {
-      "name": "Collection index",
+    "book-shelf": {
+      "name": "Book shelf",
       "settings": {
         "heading": {
-          "label": "Heading"
+          "label": "Heading",
+          "info": "Text in italics is shown in the accent colour."
         },
-        "show_count": {
-          "label": "Show number of products"
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "First button label"
+        },
+        "button_link": {
+          "label": "First button link"
+        },
+        "button_label_2": {
+          "label": "Second button label"
+        },
+        "button_link_2": {
+          "label": "Second button link"
+        },
+        "header__1": {
+          "content": "Books"
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "The first books of this collection stand on the shelf, in the order of the collection."
+        },
+        "books_to_show": {
+          "label": "Books on the shelf"
         },
         "color_scheme": {
-          "label": "Colour scheme"
-        }
-      },
-      "blocks": {
-        "collection": {
-          "name": "Collection",
-          "settings": {
-            "collection": {
-              "label": "Collection"
-            },
-            "title": {
-              "label": "Name",
-              "info": "Leave empty to use the collection name."
-            },
-            "image": {
-              "label": "Image",
-              "info": "Leave empty to use the collection image."
-            }
-          }
+          "label": "Color scheme"
         }
       },
       "presets": {
         "preset__1": {
-          "name": "Collection index"
+          "name": "Book shelf"
         }
       }
     },
     "featured-collection": {
       "name": "Featured collection",
       "settings": {
-        "eyebrow": {
-          "label": "Eyebrow"
-        },
         "heading": {
           "label": "Heading"
         },
@@ -514,27 +628,41 @@
         }
       }
     },
+    "first-lines": {
+      "name": "First lines",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "product": {
+          "label": "Book",
+          "info": "Shows the first paragraph of the book's extract, from the custom.extract metafield."
+        },
+        "text": {
+          "label": "Text",
+          "info": "Used instead of the extract."
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "First lines"
+        }
+      }
+    },
     "header": {
       "name": "Header",
       "settings": {
         "menu": {
           "label": "Menu"
         },
-        "layout": {
-          "label": "Layout",
-          "options__1": {
-            "label": "Logo left, menu centre"
-          },
-          "options__2": {
-            "label": "Logo centre, menu in drawer"
-          }
-        },
         "sticky": {
           "label": "Stick to top on scroll"
-        },
-        "transparent_home": {
-          "label": "See-through over the first section on the home page",
-          "info": "Best when the home page starts with a slideshow or hero image. Text over the image is white."
         },
         "show_search": {
           "label": "Show search"
@@ -673,6 +801,39 @@
       "presets": {
         "preset__1": {
           "name": "Custom Liquid"
+        }
+      }
+    },
+    "genre-index": {
+      "name": "Genre index",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "show_count": {
+          "label": "Show the number of books"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "genre": {
+          "name": "Genre",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "title": {
+              "label": "Title",
+              "info": "Leave empty to use the collection title."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Genre index"
         }
       }
     },
@@ -827,8 +988,9 @@
         },
         "media_ratio": {
           "label": "Media ratio",
+          "info": "Books stand on a shelf at their own proportions, the front cover next to the back.",
           "options__1": {
-            "label": "Adapt to image"
+            "label": "Book covers, never cropped"
           },
           "options__2": {
             "label": "Square (1:1)"
@@ -839,6 +1001,9 @@
           "options__4": {
             "label": "Tall (2:3)"
           }
+        },
+        "show_breadcrumbs": {
+          "label": "Show breadcrumbs"
         },
         "sticky_info": {
           "label": "Stick product details on scroll"
@@ -925,47 +1090,6 @@
       "presets": {
         "preset__1": {
           "name": "Hero banner"
-        }
-      }
-    },
-    "marquee": {
-      "name": "Scrolling text",
-      "settings": {
-        "text_size": {
-          "label": "Text size",
-          "options__1": {
-            "label": "Small"
-          },
-          "options__2": {
-            "label": "Medium"
-          },
-          "options__3": {
-            "label": "Large"
-          }
-        },
-        "speed": {
-          "label": "Speed"
-        },
-        "padding": {
-          "label": "Padding"
-        },
-        "color_scheme": {
-          "label": "Colour scheme"
-        }
-      },
-      "blocks": {
-        "item": {
-          "name": "Text",
-          "settings": {
-            "text": {
-              "label": "Text"
-            }
-          }
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Scrolling text"
         }
       }
     },
@@ -1127,119 +1251,9 @@
           "name": "Announcement bar"
         }
       }
-    },
-    "tabbed_collections": {
-      "name": "Tabbed collections",
-      "settings": {
-        "eyebrow": {
-          "label": "Eyebrow"
-        },
-        "heading": {
-          "label": "Heading"
-        },
-        "heading_size": {
-          "label": "Heading size",
-          "options__1": {
-            "label": "Small"
-          },
-          "options__2": {
-            "label": "Medium"
-          },
-          "options__3": {
-            "label": "Large"
-          }
-        },
-        "description": {
-          "label": "Description"
-        },
-        "products_to_show": {
-          "label": "Products per tab"
-        },
-        "columns": {
-          "label": "Columns on desktop"
-        },
-        "columns_mobile": {
-          "label": "Columns on mobile",
-          "options__1": {
-            "label": "1 column"
-          },
-          "options__2": {
-            "label": "2 columns"
-          }
-        },
-        "show_view_all": {
-          "label": "Show “View all” link"
-        },
-        "view_all_label": {
-          "label": "“View all” label"
-        },
-        "color_scheme": {
-          "label": "Color scheme"
-        }
-      },
-      "blocks": {
-        "tab": {
-          "name": "Tab",
-          "settings": {
-            "collection": {
-              "label": "Collection"
-            },
-            "label": {
-              "label": "Tab label",
-              "info": "Defaults to the collection title."
-            }
-          }
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Tabbed collections"
-        }
-      }
     }
   },
   "blocks": {
-    "vendor": {
-      "name": "Vendor",
-      "settings": {
-        "link_to_vendor": {
-          "label": "Link to vendor page"
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Vendor"
-        }
-      }
-    },
-    "size-guide": {
-      "name": "Size guide",
-      "settings": {
-        "label": {
-          "label": "Label"
-        },
-        "option_name": {
-          "label": "Show when the product has this option",
-          "info": "For example Size. Leave empty to show it on every product."
-        },
-        "page": {
-          "label": "Page",
-          "info": "Optional. Connect it to a product metafield to show a different guide per product."
-        },
-        "table": {
-          "label": "Size table",
-          "info": "Used when no page is chosen. One row per line, with commas between the cells. The first row is the heading."
-        },
-        "note": {
-          "label": "Note under the table"
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Size guide"
-        }
-      }
-    },
     "button": {
       "name": "Button",
       "settings": {
@@ -1442,13 +1456,16 @@
       "name": "Variant picker",
       "settings": {
         "style": {
-          "label": "Colour options",
+          "label": "Options as",
           "info": "Swatches use the colours and images set on your product options.",
           "options__1": {
-            "label": "Swatches"
+            "label": "Cards with the price of each"
           },
           "options__2": {
-            "label": "Buttons"
+            "label": "Buttons, with swatches where set"
+          },
+          "options__3": {
+            "label": "Buttons only"
           }
         }
       },
@@ -1511,6 +1528,75 @@
         }
       }
     },
+    "look-inside": {
+      "name": "Look inside",
+      "settings": {
+        "label": {
+          "label": "Button label"
+        },
+        "note": {
+          "label": "Closing line",
+          "info": "Shown under the extract."
+        },
+        "paragraph__1": {
+          "content": "The text comes from the custom.extract metafield. The block is hidden on books without one."
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Look inside"
+        }
+      }
+    },
+    "byline": {
+      "name": "Author and rating",
+      "settings": {
+        "link_to_author": {
+          "label": "Link to all books by the author",
+          "info": "Needs an Author filter, made from the custom.author metafield in Shopify's Search & Discovery app."
+        },
+        "show_rating": {
+          "label": "Show the rating"
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Author and rating"
+        }
+      }
+    },
+    "book-details": {
+      "name": "Book details",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "paragraph__1": {
+          "content": "The ISBN comes from Shopify's standard ISBN metafield, facts.isbn, on the format or the product. Author, pages, publisher, publication date, language, size and reading age come from the custom metafields listed in the README. Empty rows are hidden."
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Book details"
+        }
+      }
+    },
+    "about-author": {
+      "name": "About the author",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "paragraph__1": {
+          "content": "The text comes from the custom.author_bio metafield and the portrait from custom.author_photo. The block is hidden without a biography."
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "About the author"
+        }
+      }
+    },
     "quantity": {
       "name": "Quantity selector",
       "presets": {
@@ -1536,6 +1622,9 @@
             "text": {
               "label": "Text"
             },
+            "heading": {
+              "label": "Heading"
+            },
             "button": {
               "label": "Solid button background"
             },
@@ -1550,9 +1639,6 @@
             },
             "border": {
               "label": "Borders and rules"
-            },
-            "heading": {
-              "label": "Heading"
             }
           }
         }
@@ -1617,19 +1703,10 @@
     "product_cards": {
       "name": "Product cards",
       "settings": {
-        "card_layout": {
-          "label": "Grid",
-          "options__1": {
-            "label": "Edge to edge"
-          },
-          "options__2": {
-            "label": "Spaced, within the page"
-          }
-        },
         "card_image_ratio": {
-          "label": "Image ratio",
+          "label": "Pictures",
           "options__1": {
-            "label": "Adapt to image"
+            "label": "Book covers, never cropped"
           },
           "options__2": {
             "label": "Square (1:1)"
@@ -1639,13 +1716,20 @@
           },
           "options__4": {
             "label": "Tall (2:3)"
-          }
+          },
+          "info": "Books keep the proportions of the cover and stand on a shelf. Use a fixed shape for a shop that also sells stationery or gifts photographed the same way."
         },
         "card_hover_image": {
-          "label": "Show second image on hover"
+          "label": "Show the back cover on hover",
+          "info": "Uses the second picture when it has the same proportions as the first."
         },
         "card_show_vendor": {
-          "label": "Show vendor"
+          "label": "Show the author",
+          "info": "From the custom.author metafield, or the vendor when that is empty."
+        },
+        "card_show_formats": {
+          "label": "Show the formats",
+          "info": "Lists the values of the first option that has no swatches, for example Hardback, Paperback, Ebook."
         },
         "card_show_rating": {
           "label": "Show product rating",

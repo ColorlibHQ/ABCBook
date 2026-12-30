@@ -3,7 +3,17 @@
   <div class="variant-picker" data-variant-picker data-fragment="variants-{{ block.id }}" {{ block.shopify_attributes }}>
     {%- for option in product.options_with_values -%}
       {%- assign option_index = forloop.index -%}
-      <fieldset class="variant-option">
+      {%- liquid
+        # Cards suit the format of a book. Swatches stay swatches, and a gift card's amounts are prices already.
+        assign as_cards = false
+        if block.settings.style == 'cards' and product.gift_card? == false
+          assign as_cards = true
+          if option.values.first.swatch
+            assign as_cards = false
+          endif
+        endif
+      -%}
+      <fieldset class="variant-option{% if as_cards %} variant-option--cards{% endif %}">
         <legend class="variant-option__label">
           {{ option.name }}
           <span class="variant-option__value">{{ option.selected_value }}</span>
@@ -14,7 +24,7 @@
             {%- liquid
               assign input_id = 'Option-' | append: product.id | append: '-' | append: option_index | append: '-' | append: forloop.index
               assign is_swatch = false
-              if value.swatch and block.settings.style == 'swatch'
+              if value.swatch and block.settings.style != 'button'
                 assign is_swatch = true
               endif
             -%}
@@ -39,8 +49,13 @@
                   style="{% render 'swatch-style', swatch: value.swatch %}"
                 {% endif %}
               >
-                <span{% if is_swatch %} class="visually-hidden"{% endif %}>{{ value.name }}</span>
-                {%- unless value.available -%}
+                <span class="{% if is_swatch %}visually-hidden{% else %}variant-option__name{% endif %}">{{ value.name }}</span>
+                {%- if as_cards and value.variant -%}
+                  <span class="variant-option__price">
+                    {%- if value.available -%}{{ value.variant.price | money }}{%- else -%}{{ 'products.product.sold_out_badge' | t }}{%- endif -%}
+                  </span>
+                {%- endif -%}
+                {%- unless value.available or as_cards -%}
                   <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
                 {%- endunless -%}
               </label>
@@ -64,15 +79,19 @@
       "label": "t:blocks.variant-picker.settings.style.label",
       "options": [
         {
-          "value": "swatch",
+          "value": "cards",
           "label": "t:blocks.variant-picker.settings.style.options__1.label"
         },
         {
-          "value": "button",
+          "value": "swatch",
           "label": "t:blocks.variant-picker.settings.style.options__2.label"
+        },
+        {
+          "value": "button",
+          "label": "t:blocks.variant-picker.settings.style.options__3.label"
         }
       ],
-      "default": "swatch",
+      "default": "cards",
       "info": "t:blocks.variant-picker.settings.style.info"
     }
   ],

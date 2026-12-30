@@ -10,18 +10,20 @@
     when 'tall'
       assign ratio_class = 'media--tall'
     else
-      assign ratio_class = 'media--adapt'
+      assign ratio_class = 'book'
   endcase
 
-  assign image_sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign image_sizes = sizes | default: '(min-width: 990px) 20vw, (min-width: 750px) 33vw, 50vw'
 -%}
 
 {%- if product == blank -%}
   <div class="card">
     <div class="card__media">
-      <div class="media {{ ratio_class }}">
-        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-      </div>
+      {%- if ratio_class == 'book' -%}
+        <div class="ground">{% render 'book' %}</div>
+      {%- else -%}
+        <div class="media {{ ratio_class }}">{{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+      {%- endif -%}
     </div>
     <div class="card__info">
       <p class="card__title">{{ 'onboarding.product_title' | t }}</p>
@@ -54,8 +56,12 @@
 
   <div class="card">
     <div class="card__media">
-      <a href="{{ product.url }}" tabindex="-1" aria-hidden="true" class="media {{ ratio_class }}">
-        {%- if product.featured_image -%}
+      <a href="{{ product.url }}" tabindex="-1" aria-hidden="true" class="{% if ratio_class == 'book' %}ground{% else %}media {{ ratio_class }}{% endif %}">
+        {%- if ratio_class == 'book' -%}
+          {%- assign back = nil -%}
+          {%- if settings.card_hover_image -%}{%- assign back = product.images[1] -%}{%- endif -%}
+          {%- render 'book', image: product.featured_image, back: back, sizes: image_sizes, alt: '' -%}
+        {%- elsif product.featured_image -%}
           {{
             product.featured_image
             | image_url: width: 1200
@@ -140,13 +146,23 @@
     </div>
 
     <div class="card__info">
-      {%- if settings.card_show_vendor and product.vendor != blank -%}
-        <p class="card__vendor">{{ product.vendor }}</p>
-      {%- endif -%}
-
       <h3 class="card__title">
         <a href="{{ product.url }}">{{ product.title | escape }}</a>
       </h3>
+
+      {%- if settings.card_show_vendor -%}
+        {%- capture author -%}{% render 'book-author', product: product %}{%- endcapture -%}
+        {%- if author != blank -%}<p class="card__author">{{ author }}</p>{%- endif -%}
+      {%- endif -%}
+
+      {%- if settings.card_show_formats and product.has_only_default_variant == false -%}
+        {%- for option in product.options_with_values -%}
+          {%- unless option.values.first.swatch -%}
+            <p class="card__formats">{{ option.values | map: 'name' | join: ', ' | escape }}</p>
+            {%- break -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
 
       {% render 'price', product: product %}
 

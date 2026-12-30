@@ -3,12 +3,19 @@
 <section class="section section--product color-{{ section.settings.color_scheme }} color-scheme">
   <s-view-event view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}"></s-view-event>
 
+  {%- if section.settings.show_breadcrumbs -%}
+    {%- assign crumb = collection | default: product.collections.first -%}
+    <div class="page-width">
+      {% render 'breadcrumbs', parent_title: crumb.title, parent_url: crumb.url, title: product.title %}
+    </div>
+  {%- endif -%}
+
   <div class="product page-width">
     <div class="product__media">
       {%- if media_count > 0 -%}
         <product-gallery>
           <div
-            class="product__media-scroller product__media-scroller--{{ section.settings.media_layout }}"
+            class="product__media-scroller product__media-scroller--{{ section.settings.media_layout }}{% if section.settings.media_ratio == 'book' %} product__media-scroller--books{% endif %}"
             id="ProductMedia-{{ section.id }}"
             aria-label="{{ 'products.product.media_gallery' | t }}"
             role="group"
@@ -31,9 +38,7 @@
           {%- endif -%}
         </product-gallery>
       {%- else -%}
-        <div class="media media--portrait">
-          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-        </div>
+        <div class="media media--book ground">{% render 'book' %}</div>
       {%- endif -%}
     </div>
 
@@ -88,7 +93,7 @@
       "label": "t:sections.main-product.settings.media_ratio.label",
       "options": [
         {
-          "value": "adapt",
+          "value": "book",
           "label": "t:sections.main-product.settings.media_ratio.options__1.label"
         },
         {
@@ -104,7 +109,14 @@
           "label": "t:sections.main-product.settings.media_ratio.options__4.label"
         }
       ],
-      "default": "portrait"
+      "default": "book",
+      "info": "t:sections.main-product.settings.media_ratio.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:sections.main-product.settings.show_breadcrumbs.label",
+      "default": true
     },
     {
       "type": "checkbox",
@@ -124,19 +136,19 @@
       "name": "t:sections.main-product.presets.preset__1.name",
       "blocks": [
         {
-          "type": "vendor"
+          "type": "title"
         },
         {
-          "type": "title"
+          "type": "byline"
         },
         {
           "type": "price"
         },
         {
-          "type": "variant-picker"
-        },
-        {
-          "type": "size-guide"
+          "type": "variant-picker",
+          "settings": {
+            "style": "cards"
+          }
         },
         {
           "type": "quantity"
@@ -148,7 +160,16 @@
           "type": "inventory"
         },
         {
+          "type": "look-inside"
+        },
+        {
           "type": "description"
+        },
+        {
+          "type": "book-details"
+        },
+        {
+          "type": "about-author"
         },
         {
           "type": "accordion",

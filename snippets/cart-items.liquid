@@ -13,18 +13,15 @@
       endif
     -%}
     <div class="cart-item" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
-      <a href="{{ item.url }}" class="media media--portrait" tabindex="-1" aria-hidden="true">
-        {%- if item.image -%}
-          {{
-            item.image
-            | image_url: width: 300
-            | image_tag: loading: 'lazy', widths: '110, 220, 330', sizes: '5.5rem', alt: item.image.alt
-          }}
-        {%- endif -%}
+      <a href="{{ item.url }}" class="cart-item__cover" tabindex="-1" aria-hidden="true">
+        {%- render 'book', image: item.image, sizes: '8rem', alt: '' -%}
       </a>
 
       <div class="cart-item__details">
         <h3 class="cart-item__title"><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h3>
+        {%- if settings.card_show_vendor -%}
+          <p class="cart-item__author">{% render 'book-author', product: item.product %}</p>
+        {%- endif -%}
 
         {%- if item.product.has_only_default_variant == false or item.properties.size > 0 or item.selling_plan_allocation != nil -%}
           <div class="cart-item__options">

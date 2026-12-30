@@ -1,16 +1,37 @@
+{%- comment -%}
+  Product data for search results. A product with an author is described as a book as well.
+{%- endcomment -%}
 {%- liquid
+  assign author = product.metafields.custom.author.value
+  assign isbn = product.selected_or_first_available_variant.metafields.facts.isbn.value | default: product.metafields.facts.isbn.value | remove: '-' | remove: ' '
   assign variant = product.selected_or_first_available_variant
   assign product_image = product.featured_image
 -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": {% if author != blank %}["Product", "Book"]{% else %}"Product"{% endif %},
+  {% if author != blank %}
+    "author": [
+      {%- if author.first -%}
+        {%- for name in author -%}{ "@type": "Person", "name": {{ name | json }} }{% unless forloop.last %}, {% endunless %}{%- endfor -%}
+      {%- else -%}
+        { "@type": "Person", "name": {{ author | json }} }
+      {%- endif -%}
+    ],
+    {% if product.metafields.custom.publisher.value != blank %}"publisher": { "@type": "Organization", "name": {{ product.metafields.custom.publisher.value | json }} },{% endif %}
+    {% if product.metafields.custom.pages.value != blank %}"numberOfPages": {{ product.metafields.custom.pages.value | plus: 0 | json }},{% endif %}
+    {% if product.metafields.custom.published.value != blank %}"datePublished": {{ product.metafields.custom.published.value | date: '%Y-%m-%d' | json }},{% endif %}
+  {% endif %}
+  {% if isbn != blank %}
+    {% if author != blank %}"isbn": {{ isbn | json }},{% endif %}
+    {% if isbn.size == 13 %}"gtin13": {{ isbn | json }},{% endif %}
+  {% endif %}
   "name": {{ product.title | json }},
   "url": {{ shop.url | append: product.url | json }},
   {% if product_image %}"image": [{{ product_image | image_url: width: 1200 | prepend: "https:" | json }}],{% endif %}
   "description": {{ product.description | strip_html | truncate: 500 | json }},
-  {% if product.selected_or_first_available_variant.sku != blank %}"sku": {{ variant.sku | json }},{% endif %}
+  {% if variant.sku != blank %}"sku": {{ variant.sku | json }},{% endif %}
   "brand": {
     "@type": "Brand",
     "name": {{ product.vendor | default: shop.name | json }}

@@ -1,0 +1,43 @@
+{%- capture author -%}{% render 'book-author', product: product %}{%- endcapture -%}
+{%- if product.gift_card? -%}{%- assign author = '' -%}{%- endif -%}
+{%- if author != blank or product.metafields.reviews.rating.value.rating > 0 -%}
+  <div class="byline" {{ block.shopify_attributes }}>
+    {%- if author != blank -%}
+      <p class="byline__author">
+        {%- if block.settings.link_to_author and product.metafields.custom.author.value != blank -%}
+          {%- assign name = product.metafields.custom.author.value.first | default: product.metafields.custom.author.value -%}
+          {{ 'sections.blog.by_author' | t: author: '' }} <a href="{{ routes.all_products_collection_url }}?filter.p.m.custom.author={{ name | url_encode }}">{{ author }}</a>
+        {%- else -%}
+          {{ 'sections.blog.by_author' | t: author: author }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+    {%- if block.settings.show_rating -%}{% render 'rating', product: product %}{%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.byline.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "link_to_author",
+      "label": "t:blocks.byline.settings.link_to_author.label",
+      "info": "t:blocks.byline.settings.link_to_author.info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "t:blocks.byline.settings.show_rating.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.byline.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

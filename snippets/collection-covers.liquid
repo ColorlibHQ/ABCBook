@@ -1,0 +1,23 @@
+{%- comment -%}
+  Up to three books of a collection standing next to each other, or the picture chosen for it.
+  Usage: {% render 'collection-covers', collection: collection, image: block.settings.image, ratio: 'landscape' %}
+{%- endcomment -%}
+{%- assign picture = image | default: collection.image -%}
+{%- assign heights = '88,100,80' | split: ',' -%}
+{%- if picture != blank -%}
+  <span class="media media--{{ ratio }}">
+    {{ picture | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 500, 750, 1000, 1200', sizes: '(min-width: 750px) 33vw, 50vw', alt: '' }}
+  </span>
+{%- else -%}
+  <span class="ground ground--trio ground--{{ ratio }}">
+    {%- for product in collection.products limit: 3 -%}
+      <span class="ground__item" style="--r: {{ product.featured_image.aspect_ratio | default: 0.66 }}; --k: {{ heights[forloop.index0] }};">
+        {%- render 'book', image: product.featured_image, sizes: '(min-width: 750px) 11vw, 16vw', alt: '' -%}
+      </span>
+    {%- else -%}
+      {%- for i in (0..2) -%}
+        <span class="ground__item" style="--r: 0.66; --k: {{ heights[i] }};">{%- render 'book' -%}</span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </span>
+{%- endif -%}

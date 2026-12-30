@@ -1,5 +1,6 @@
 {%- comment -%}
-  Usage: {% render 'product-media', media: media, ratio: 'portrait', first: true, title: product.title %}
+  Usage: {% render 'product-media', media: media, ratio: 'book', first: true, title: product.title %}
+  With the ratio 'book' a picture stands on the shelf at its own proportions.
 {%- endcomment -%}
 {%- liquid
   assign loading = 'lazy'
@@ -9,9 +10,10 @@
     assign priority = 'high'
   endif
 -%}
-<div class="media media--{{ ratio }}" data-media-id="{{ media.id }}">
+<div class="media media--{{ ratio }}{% if ratio == 'book' %} ground{% endif %}" data-media-id="{{ media.id }}">
   {%- case media.media_type -%}
     {%- when 'image' -%}
+      {%- if ratio == 'book' -%}<span class="book{% if media.aspect_ratio > 1.15 %} book--flat{% endif %}" style="--r: {{ media.aspect_ratio | default: 0.66 }}">{%- endif -%}
       {{
         media
         | image_url: width: 1946
@@ -22,6 +24,7 @@
           sizes: '(min-width: 990px) 45vw, 100vw',
           alt: media.alt
       }}
+      {%- if ratio == 'book' -%}</span>{%- endif -%}
     {%- when 'video' -%}
       {{ media | video_tag: controls: true, playsinline: true, preload: 'metadata', image_size: '1100x' }}
     {%- when 'external_video' -%}

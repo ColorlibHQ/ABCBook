@@ -1,0 +1,12 @@
+{%- comment -%}
+  Who wrote the book, as plain text. Takes the custom.author metafield (one name or a list)
+  and falls back to the vendor.
+  Usage: {% capture author %}{% render 'book-author', product: product %}{% endcapture %}
+{%- endcomment -%}
+{%- liquid
+  assign author = product.metafields.custom.author.value
+  if author.first
+    assign author = author | join: ', '
+  endif
+  echo author | default: product.vendor | escape
+-%}

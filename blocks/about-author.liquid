@@ -1,0 +1,41 @@
+{%- comment -%}
+  A short biography from the custom.author_bio metafield, with an optional portrait (custom.author_photo).
+{%- endcomment -%}
+{%- assign bio = product.metafields.custom.author_bio -%}
+{%- if bio.value != blank -%}
+  {%- assign photo = product.metafields.custom.author_photo.value -%}
+  <section class="about-author" {{ block.shopify_attributes }}>
+    {%- if block.settings.heading != blank -%}<h2 class="h4">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+    <div class="about-author__body">
+      {%- if photo != blank -%}
+        <span class="about-author__photo media media--square">
+          {{ photo | image_url: width: 300 | image_tag: loading: 'lazy', widths: '100, 200, 300', sizes: '5rem', alt: '' }}
+        </span>
+      {%- endif -%}
+      <div>{% render 'metafield-text', field: bio %}</div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.about-author.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blocks.about-author.settings.heading.label",
+      "default": "About the author"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks.about-author.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.about-author.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}
