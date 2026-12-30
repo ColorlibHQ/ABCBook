@@ -16,7 +16,7 @@
   <img alt="Shopify theme check: 0 offenses" src="https://img.shields.io/badge/theme%20check-0%20offenses-success">
   <img alt="Online Store 2.0" src="https://img.shields.io/badge/Online%20Store-2.0%20theme%20blocks-5A31F4">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success">
-  <img alt="Theme size 120 KB" src="https://img.shields.io/badge/size-120%20KB-informational">
+  <img alt="Theme size 119 KB" src="https://img.shields.io/badge/size-119%20KB-informational">
 </p>
 
 <p align="center">
@@ -155,8 +155,8 @@ assets/          base.css (design system), theme.js (custom elements)
 blocks/          17 theme blocks — reusable and nestable across sections
 config/          settings_schema.json, settings_data.json (3 styles, 4 colour schemes each)
 layout/          theme.liquid, password.liquid
-locales/         en.default.json (164 storefront strings)
-                 en.default.schema.json (557 theme-editor strings)
+locales/         en.default.json (169 storefront strings)
+                 en.default.schema.json (561 theme-editor strings)
 sections/        39 sections + 2 section groups (header, footer)
 snippets/        26 shared partials (book, product card, price, cart, facets, schema…)
 templates/       13 JSON templates + gift_card.liquid
