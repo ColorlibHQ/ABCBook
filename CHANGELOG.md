@@ -30,6 +30,8 @@ All notable changes to the ABC Book Shopify theme.
   has a QR code, a copy button and Apple Wallet.
 - Shop Pay Installments on the product page and in the cart, for stores that have it.
 - Quick add with formats: choose hardcover or paperback without opening the product.
+- Parallax switch for the photo banner and image with text. It is plain CSS, and it stays still for
+  visitors who ask their device for less motion.
 - Minimum, maximum and step quantities on product pages and in the cart, where a product has them.
 - Shopify's standard storefront events, so apps and assistants can follow and update the cart.
 
